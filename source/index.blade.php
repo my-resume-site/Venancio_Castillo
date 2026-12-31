@@ -683,7 +683,7 @@
           </noscript>
         </div>
       </div>
-      <img src="assets/img/contact-portrait.webp" alt="Venancio Castillo Jr" width="288" height="272" class="sunrise-portrait" loading="lazy">
+      <img src="assets/img/contact-boss.webp" alt="Venancio Castillo Jr" width="500" height="830" class="sunrise-portrait" loading="lazy">
     </div>
   </div>
 

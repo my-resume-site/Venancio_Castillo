@@ -90,7 +90,7 @@
 .marquee span{font-size:clamp(2.5rem,7vw,5.5rem);line-height:1.15;letter-spacing:-.04em;padding-right:.6em;white-space:nowrap}
 .marquee b{color:#4f46e5;font-weight:inherit}
 @keyframes marquee{to{transform:translateX(-50%)}}
-@media (min-width:768px){.sunrise-grid{grid-template-columns:1fr auto}.sunrise-portrait{width:20rem}}
+@media (min-width:768px){.sunrise-grid{grid-template-columns:1fr auto}.sunrise-portrait{width:21rem;margin-top:-6rem}}
 
 @media (prefers-reduced-motion:reduce){
   .cine-line>span,.marquee>div{animation:none!important}
