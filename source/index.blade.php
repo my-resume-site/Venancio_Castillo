@@ -5,7 +5,7 @@
 <section id="top" class="cine dark" data-cine>
   <div class="cine-stage" aria-hidden="true">
     <div class="cine-glow"></div>
-    <div class="cine-portrait"><img src="assets/img/hero-portrait.webp" alt="" width="430" height="660" fetchpriority="high"></div>
+    <div class="cine-portrait"><img src="assets/img/hero-boss.webp" alt="" width="1152" height="864" fetchpriority="high"></div>
     <div class="cine-scrim"></div>
   </div>
 
