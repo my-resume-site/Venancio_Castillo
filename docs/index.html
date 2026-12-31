@@ -12,7 +12,8 @@
 >
 <head>
   <meta charset="utf-8">
-  <script>if (localStorage.theme === 'light') document.documentElement.classList.remove('dark')</script>
+  <script>if (localStorage.theme === 'light') document.documentElement.classList.remove('dark');
+    if (localStorage.motion === 'off') document.documentElement.classList.add('calm')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Venancio Castillo Jr, LPT — Portfolio</title>
   <meta name="description" content="Forex trader & operator. One-pager sites, hosting & deployments, CRM/ERP automations, and training.">
@@ -1716,7 +1717,8 @@
   <footer class="border-t border-white/10">
   <div class="mx-auto max-w-6xl px-4 py-10 text-sm text-neutral-400 flex flex-wrap items-center justify-between gap-4">
     <div>© <span id="year">2026</span> Venancio Castillo Jr, LPT. Cebu, PH.</div>
-    <div class="flex gap-4">
+    <div class="flex flex-wrap gap-4">
+      <button type="button" id="motion" class="hover:text-neutral-200">Animations: on</button>
       <a href="https://github.com/my-resume-site/Venancio_Castillo" class="hover:text-neutral-200">GitHub</a>
       <a href="https://wa.me/639776000971?text=Hi%20Venancio%2C%20I&#039;d%20like%20to%20start%20a%20project." class="hover:text-neutral-200">WhatsApp</a>
       <a href="#top" class="hover:text-neutral-200">Back to top ↑</a>
@@ -1781,7 +1783,10 @@
   <!-- Cinematic hero: rotating word, pinned portrait, words that light up on scroll -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; // no sliding for these visitors
+      const calm = () => document.documentElement.classList.contains('calm'); // footer switch: no sliding
+      const sw = document.getElementById('motion'), label = () => { sw.textContent = 'Animations: ' + (calm() ? 'off' : 'on'); };
+      sw.addEventListener('click', () => { localStorage.motion = document.documentElement.classList.toggle('calm') ? 'off' : 'on'; label(); });
+      label();
 
       const rot = document.querySelector('[data-rotate]');
       if (rot) {
@@ -1794,7 +1799,7 @@
             n = (n + 1) % words.length;
             rot.textContent = words[n];
             rot.className = 'is-in';
-          }, calm ? 0 : 350);
+          }, calm() ? 0 : 350);
         }, 2600);
       }
 
