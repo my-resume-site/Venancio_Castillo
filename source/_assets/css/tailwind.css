@@ -133,14 +133,13 @@ html:not(.dark) .fin:not(.set) .fin-sky{background:
 .intake{background:#050506;color:#fff}
 footer{background:#050506;padding-bottom:84px}
 
-@media (prefers-reduced-motion:reduce){
-  .cine-line>span,.marquee>div{animation:none!important}
-  .cine-portrait{transform:translateX(-49%)}
-  .lit-word{filter:none;transition:none}
-  .fin-man{transform:translateX(-50%);opacity:calc(1 - var(--b,0)*3.5)}
-  .fin-chair{transform:translateX(-49%)}
-}
-@media (prefers-reduced-motion:reduce) and (max-width:767px){.cine-portrait,.fin-chair{transform:none}}
+/* Full motion is the default on every device; the footer switch adds .calm */
+html.calm .cine-line>span,html.calm .marquee>div{animation:none!important}
+html.calm .cine-portrait,html.calm .fin-chair{transform:translateX(-49%)}
+html.calm .lit-word{filter:none;transition:none}
+html.calm .fin-man{transform:translateX(-50%);opacity:calc(1 - var(--b,0)*3.5)}
+html.calm .dock i{transition:none}
+@media (max-width:767px){html.calm .cine-portrait,html.calm .fin-chair{transform:none}}
 
 /* ===== Page chrome ===== */
 html{scroll-padding-top:0}
@@ -194,11 +193,8 @@ html.dark main [class~="bg-white/70"],html.dark main [class~="bg-white/60"]{bord
 #services button[class~="left-3"]{right:2.75rem}
 html.dark main a[class~="text-brand-600"]{color:var(--hot)}
 main a[class~="px-5"]{border-radius:999px}
-@media (prefers-reduced-motion:no-preference){
-  main a[class~="px-5"],.dock a,.topbar-btn{transition:transform .12s,color .2s,background-color .2s,opacity .2s}
-  main a[class~="px-5"]:active,.dock a:active,.topbar-btn:active{transform:scale(.96)}
-}
-@media (prefers-reduced-motion:reduce){.dock i{transition:none}}
+main a[class~="px-5"],.dock a,.topbar-btn{transition:transform .12s,color .2s,background-color .2s,opacity .2s}
+main a[class~="px-5"]:active,.dock a:active,.topbar-btn:active{transform:scale(.96)}
 
 @property --ts-r{syntax:"<length>";inherits:false;initial-value:0px}
 html.theme-spread *{transition:none!important}
