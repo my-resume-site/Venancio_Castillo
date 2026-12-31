@@ -196,6 +196,33 @@ main a[class~="px-5"]{border-radius:999px}
 main a[class~="px-5"],.dock a,.topbar-btn{transition:transform .12s,color .2s,background-color .2s,opacity .2s}
 main a[class~="px-5"]:active,.dock a:active,.topbar-btn:active{transform:scale(.96)}
 
+/* ===== The Sit-Down film, and the values as four aces ===== */
+.film{position:relative;margin-top:2rem;aspect-ratio:16/9;background:#050303;overflow:hidden;border-radius:4px;box-shadow:0 2rem 4rem -1.5rem rgba(0,0,0,.6)}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;outline:0}
+.film-cover{position:absolute;inset:0;width:100%;text-align:left;color:#fff7ee;cursor:pointer;transition:opacity .5s,visibility .5s}
+.film.on .film-cover{opacity:0;visibility:hidden}
+.film-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.film-cover:hover img{transform:scale(1.03)}
+.film-title{position:absolute;left:5.7%;top:14%;font-size:clamp(2.6rem,8.2vw,7.6rem);line-height:.95;font-weight:800;letter-spacing:-.055em}
+.film-play{position:absolute;left:5.7%;bottom:9%;display:inline-flex;align-items:center;gap:.7rem;padding:.9rem 1.5rem .9rem 1.15rem;border-radius:999px;background:#d9300c;color:#fff;font-size:1rem;font-weight:600;transition:background-color .2s}
+.film-play svg{width:1.3rem;height:1.3rem}
+.film-cover:hover .film-play{background:#ff4316}
+.film-cover:focus-visible{outline:3px solid #ff4316;outline-offset:3px}
+.aces-head{margin-top:3.5rem;font-size:clamp(1.5rem,3vw,2.4rem);font-weight:600;letter-spacing:-.035em}
+.aces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;margin-top:1.5rem}
+.ace{display:flex;flex-direction:column;min-height:19rem;padding:1.4rem;border-radius:12px;background:#fbf4e6;color:#17120f;box-shadow:0 1.2rem 2rem -.8rem rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.ace:nth-child(odd){transform:rotate(-1.4deg)}.ace:nth-child(even){transform:rotate(1.2deg)}
+.ace:hover{transform:translateY(-10px)}
+.ace svg{width:4.6rem;margin:auto 0}
+.ace-red svg{color:#d9300c}
+.ace h4{font-size:clamp(1.3rem,2.1vw,1.8rem);font-weight:800;letter-spacing:-.045em}
+.ace p{margin-top:.35rem;font-size:.98rem;line-height:1.35;color:#4b3c33}
+html.calm .ace,html.calm .film-cover img{transition:none}
+@media (max-width:767px){
+  .film{aspect-ratio:4/5}.film-title{top:auto;bottom:21%;font-size:17vw}.film-play{bottom:6%}
+  .aces{grid-template-columns:1fr 1fr;gap:.9rem}.ace{min-height:13.5rem;padding:1.1rem}.ace svg{width:3.2rem}
+}
+
 /* ===== Projects: numbered case files, a picture that follows the mouse, and a folder that opens ===== */
 .cases{position:relative;padding:5rem 0;--line:rgba(40,20,10,.16);--soft:#6d625b;--rim:#d9300c;--paper:#fffaf3;--folder:#e3cfae;--ink2:#171211}
 html.dark .cases{--line:rgba(255,255,255,.12);--soft:#9b9ba1;--rim:#ff4316;--paper:#17181c;--folder:#2a1d19;--ink2:#fff}

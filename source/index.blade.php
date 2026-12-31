@@ -135,10 +135,35 @@
 
 <!-- MISSION / VISION / HOW I CAN HELP -->
 <section id="experience" class="mx-auto max-w-6xl px-4 py-20">
-  <h2 class="text-2xl md:text-3xl font-semibold">Mission, Vision & Goal</h2>
+  <h2 class="text-2xl md:text-3xl font-semibold">Mission, Vision, Goals & Values</h2>
   <p class="mt-2 text-neutral-600 dark:text-neutral-300">
     A clear purpose, a calm process, and support that feels personal.
   </p>
+
+  <!-- The Sit-Down: 75-second film. Wide file on computers, tall file on phones, chosen when Play is pressed -->
+  <div class="film" data-film>
+    <video playsinline preload="none" aria-label="The Sit-Down: a 75-second film of my mission, vision, goals and values"
+           data-wide="assets/video/sit-down.mp4" data-tall="assets/video/sit-down-tall.mp4"></video>
+    <button type="button" class="film-cover" aria-label="Play the film with sound, 75 seconds">
+      <picture>
+        <source media="(max-width: 767px)" srcset="assets/video/sit-down-tall.webp">
+        <img src="assets/video/sit-down.webp" alt="" loading="lazy">
+      </picture>
+      <span class="film-title">Have<br>a seat.</span>
+      <span class="film-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Play with sound</span>
+    </button>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const box = document.querySelector('[data-film]'), v = box.querySelector('video'), cover = box.querySelector('.film-cover');
+      cover.addEventListener('click', () => {
+        v.src = matchMedia('(max-width: 767px)').matches ? v.dataset.tall : v.dataset.wide;
+        v.controls = true; box.classList.add('on'); v.play().catch(() => {}); v.focus({ preventScroll: true });
+      });
+      v.addEventListener('ended', () => { if (document.fullscreenElement) document.exitFullscreen(); v.controls = false; box.classList.remove('on'); });
+      new IntersectionObserver(([e]) => { if (!e.isIntersecting && !document.fullscreenElement && !document.pictureInPictureElement) v.pause(); }).observe(box);
+    });
+  </script>
 
   <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
     <!-- Mission -->
@@ -183,6 +208,30 @@
       </div> -->
     </article>
   </div>
+
+  <h3 class="aces-head">The values I play by</h3>
+  <ul class="aces">
+    <li class="ace ace-red">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88 C18 62 6 44 6 28 C6 12 18 4 29 4 C39 4 47 10 50 19 C53 10 61 4 71 4 C82 4 94 12 94 28 C94 44 82 62 50 88Z" fill="currentColor"/></svg>
+      <h4>Respect</h4>
+      <p>I listen before I advise.</p>
+    </li>
+    <li class="ace">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 C70 26 94 40 94 60 C94 74 83 80 74 80 C65 80 58 76 54 69 C55 80 59 89 66 95 H34 C41 89 45 80 46 69 C42 76 35 80 26 80 C17 80 6 74 6 60 C6 40 30 26 50 4Z" fill="currentColor"/></svg>
+      <h4>Discipline</h4>
+      <p>The system beats the impulse.</p>
+    </li>
+    <li class="ace ace-red">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 C60 22 72 37 88 50 C72 63 60 78 50 98 C40 78 28 63 12 50 C28 37 40 22 50 2Z" fill="currentColor"/></svg>
+      <h4>Proof</h4>
+      <p>Numbers, not guesswork.</p>
+    </li>
+    <li class="ace">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 C63 4 72 13 72 25 C72 31 70 36 66 40 C71 37 75 36 79 36 C90 36 98 45 98 56 C98 68 89 76 78 76 C68 76 60 71 54 63 C55 77 59 88 67 95 H33 C41 88 45 77 46 63 C40 71 32 76 22 76 C11 76 2 68 2 56 C2 45 10 36 21 36 C25 36 29 37 34 40 C30 36 28 31 28 25 C28 13 37 4 50 4Z" fill="currentColor"/></svg>
+      <h4>Discretion</h4>
+      <p>What you share stays private.</p>
+    </li>
+  </ul>
 </section>
 
 {{-- ===== PROJECTS (client-side JSON + Alpine slider) ===== --}}
