@@ -158,10 +158,12 @@
       const words = [...document.querySelectorAll('#main :is(h2,h3,h4,p,li,summary,small,strong,dt,dd,.case span,.app-names span)')];
       let w, h, d, pts = [], shots = [], next = 0, mouse = null, raf = 0, frame = 0, lastY = scrollY, text = [], textY = 0;
       const size = () => {
-        if (innerWidth === w && Math.abs(innerHeight - h) < 120) return; // a phone's address bar sliding away
+        const same = innerWidth === w && Math.abs(innerHeight - h) < 160; // a phone's address bar sliding away: keep the points
         w = innerWidth; h = innerHeight; d = Math.min(devicePixelRatio || 1, 2);
         for (const c of [cv, cv2]) { c.width = w * d; c.height = h * d; }
-        g.setTransform(d, 0, 0, d, 0, 0); shots = [];
+        g.setTransform(d, 0, 0, d, 0, 0); frame = 0;
+        if (same) return;
+        shots = [];
         pts = Array.from({ length: Math.min(130, Math.round(w * h / 10500)) }, () => ({ x: Math.random() * (w + 2 * EDGE) - EDGE, y: Math.random() * (h + 2 * EDGE) - EDGE,
           vx: (Math.random() - .5) * .42, vy: (Math.random() - .5) * .42, ox: 0, oy: 0, px: 0, py: 0, hit: 0, r: 1 + Math.random() * 1.3 }));
       };

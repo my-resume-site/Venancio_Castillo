@@ -263,6 +263,9 @@
         }));
         play.addEventListener('click', () => { play.hidden = true; v.controls = true; v.play(); v.focus(); });
         v.addEventListener('ended', () => { v.controls = false; v.load(); play.hidden = false; });
+        new IntersectionObserver(([e]) => { if (!e.isIntersecting && !document.fullscreenElement && !document.pictureInPictureElement) v.pause(); }).observe(v);
+        // Only one video talks at a time
+        document.addEventListener('play', e => document.querySelectorAll('video').forEach(x => { if (x !== e.target) x.pause(); }), true);
       });
     </script>
   </div>
@@ -685,10 +688,10 @@
         ['Funnels, CRMs & auto-DMs', 'Campaign planning & copy', 'Reporting & QA loops'],
         ['4-week content calendar', 'Funnel map + CRM stages', '10 DM/email scripts', 'Weekly metrics snapshot']],
       ['Design, photo & video', 'Clean brand pieces and edits for web & social.',
-        ['PS / PR / CapCut / Canva', 'Thumbnails, reels & promos', 'Brand kits & templates'],
+        ['Photoshop, Premiere Pro, CapCut & Canva', 'Thumbnails, reels & promos', 'Brand kits & templates'],
         ['Mini brand kit (fonts/colors)', '10 social templates', '5 edited assets (reels/thumbs)', 'Web-ready export pack']],
       ['Business coaching', 'For the Philippines. From permits to operations and go-to-market basics.',
-        ['Entity setup guidance', 'Vendor & budget planning', 'GTMP: offers → channels → ops'],
+        ['Entity setup guidance', 'Vendor & budget planning', 'Go-to-market plan: offers, channels, operations'],
         ['Setup checklist', 'Budget & vendor sheet', 'Go-to-market outline', 'Reusable doc templates']],
       ['Executive assistant', 'Inbox, calendar, travel, research, and follow-ups.',
         ['Email triage & scheduling', 'Notes, docs & slides', 'Client comms & follow-ups'],
@@ -716,6 +719,8 @@
     @endforeach
   </div>
   <script>
+    // Older browsers don't know "one open at a time" yet
+    document.querySelectorAll('.deal-list details').forEach(d => d.addEventListener('toggle', () => { if (d.open) document.querySelectorAll('.deal-list details[open]').forEach(x => { if (x !== d) x.open = false; }); }));
     // On computers the sheet beside the list is never empty: clicking the open service keeps it open
     document.querySelectorAll('.deal-list summary').forEach(s => s.addEventListener('click', e => { if (s.parentNode.open && matchMedia('(min-width:900px)').matches) e.preventDefault(); }));
   </script>
