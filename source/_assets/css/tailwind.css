@@ -197,7 +197,7 @@ main a[class~="px-5"]{border-radius:999px}
 main a[class~="px-5"],.dock a,.topbar-btn{transition:transform .12s,color .2s,background-color .2s,opacity .2s}
 main a[class~="px-5"]:active,.dock a:active,.topbar-btn:active{transform:scale(.96)}
 
-/* ===== The Sit-Down film, and the values as four aces ===== */
+/* ===== The Sit-Down film, and the short mission, vision, goals and values ===== */
 .film{position:relative;margin-top:2rem;aspect-ratio:16/9;background:#050303;overflow:hidden;border-radius:4px;box-shadow:0 2rem 4rem -1.5rem rgba(0,0,0,.6)}
 .film video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;outline:0}
 .film-cover{position:absolute;inset:0;width:100%;text-align:left;color:#fff7ee;cursor:pointer;transition:opacity .5s,visibility .5s}
@@ -209,19 +209,25 @@ main a[class~="px-5"]:active,.dock a:active,.topbar-btn:active{transform:scale(.
 .film-play svg{width:1.3rem;height:1.3rem}
 .film-cover:hover .film-play{background:#ff4316}
 .film-cover:focus-visible{outline:3px solid #ff4316;outline-offset:3px}
-.aces-head{margin-top:3.5rem;font-size:clamp(1.5rem,3vw,2.4rem);font-weight:600;letter-spacing:-.035em}
-.aces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;margin-top:1.5rem}
-.ace{display:flex;flex-direction:column;min-height:19rem;padding:1.4rem;border-radius:12px;background:#fbf4e6;color:#17120f;box-shadow:0 1.2rem 2rem -.8rem rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.ace:nth-child(odd){transform:rotate(-1.4deg)}.ace:nth-child(even){transform:rotate(1.2deg)}
-.ace:hover{transform:translateY(-10px)}
-.ace svg{width:4.6rem;margin:auto 0}
-.ace-red svg{color:#d9300c}
-.ace h4{font-size:clamp(1.3rem,2.1vw,1.8rem);font-weight:800;letter-spacing:-.045em}
-.ace p{margin-top:.35rem;font-size:.98rem;line-height:1.35;color:#4b3c33}
-html.calm .ace,html.calm .film-cover img{transition:none}
+.creed{display:grid;gap:1.6rem;margin-top:3.5rem}
+.creed div{display:grid;grid-template-columns:9rem 1fr;align-items:baseline}
+.creed dt{font-weight:600;color:#c62a08}
+html.dark .creed dt{color:#ff6a40}
+.creed dd{margin:0;max-width:26em;font-size:clamp(1.35rem,2.7vw,2.15rem);line-height:1.2;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+.suits{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:1.25rem 2rem;margin-top:3.25rem}
+.suits li{display:grid;grid-template-columns:auto 1fr;align-content:start;column-gap:.7rem;align-items:center}
+.suits svg{width:1.35rem}
+.suits .red{color:#e6340f}
+.suits b{font-weight:700;letter-spacing:-.02em}
+.suits span{grid-column:2;font-size:.9rem;opacity:.72}
+.creed-more{margin-top:2.75rem}
+.creed-more summary{width:max-content;padding:.6rem 0;font-size:.9rem;text-decoration:underline;text-underline-offset:5px;cursor:pointer;list-style:none}
+.creed-more summary::-webkit-details-marker{display:none}
+.creed-more summary:hover{color:#e6340f}
+html.calm .film-cover img{transition:none}
 @media (max-width:767px){
   .film{aspect-ratio:4/5}.film-title{top:auto;bottom:21%;font-size:17vw}.film-play{bottom:6%}
-  .aces{grid-template-columns:1fr 1fr;gap:.9rem}.ace{min-height:13.5rem;padding:1.1rem}.ace svg{width:3.2rem}
+  .creed{margin-top:2.5rem}.creed div{grid-template-columns:1fr;gap:.3rem}.suits{grid-template-columns:1fr 1fr;justify-content:stretch;gap:1.4rem 1rem;margin-top:2.5rem}.suits li{align-items:start}
 }
 
 /* ===== Projects: numbered case files, a picture that follows the mouse, and a folder that opens ===== */

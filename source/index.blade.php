@@ -165,9 +165,24 @@
     });
   </script>
 
+  <!-- The short version; the film tells the story, the full wording is under "Read more" -->
+  <dl class="creed">
+    <div><dt>Mission</dt><dd>Streamline operations, automate the routine, scale with confidence.</dd></div>
+    <div><dt>Vision</dt><dd>A business that runs quietly, guided by metrics, not guesswork.</dd></div>
+    <div><dt>Goals</dt><dd>Listen. Plan. Build. Measure.</dd></div>
+  </dl>
+  <ul class="suits" aria-label="Values">
+    <li><svg class="red" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88 C18 62 6 44 6 28 C6 12 18 4 29 4 C39 4 47 10 50 19 C53 10 61 4 71 4 C82 4 94 12 94 28 C94 44 82 62 50 88Z" fill="currentColor"/></svg><b>Respect</b><span>I listen before I advise.</span></li>
+    <li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 C70 26 94 40 94 60 C94 74 83 80 74 80 C65 80 58 76 54 69 C55 80 59 89 66 95 H34 C41 89 45 80 46 69 C42 76 35 80 26 80 C17 80 6 74 6 60 C6 40 30 26 50 4Z" fill="currentColor"/></svg><b>Discipline</b><span>The system beats the impulse.</span></li>
+    <li><svg class="red" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 C60 22 72 37 88 50 C72 63 60 78 50 98 C40 78 28 63 12 50 C28 37 40 22 50 2Z" fill="currentColor"/></svg><b>Proof</b><span>Numbers, not guesswork.</span></li>
+    <li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 C63 4 72 13 72 25 C72 31 70 36 66 40 C71 37 75 36 79 36 C90 36 98 45 98 56 C98 68 89 76 78 76 C68 76 60 71 54 63 C55 77 59 88 67 95 H33 C41 88 45 77 46 63 C40 71 32 76 22 76 C11 76 2 68 2 56 C2 45 10 36 21 36 C25 36 29 37 34 40 C30 36 28 31 28 25 C28 13 37 4 50 4Z" fill="currentColor"/></svg><b>Discretion</b><span>What you share stays private.</span></li>
+  </ul>
+
+  <details class="creed-more">
+  <summary>Read more</summary>
   <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
     <!-- Mission -->
-    <article data-reveal class="rounded-2xl border border-black/10 dark:border-white/10 p-6 bg-white/70 dark:bg-neutral-900/70">
+    <article class="rounded-2xl border border-black/10 dark:border-white/10 p-6 bg-white/70 dark:bg-neutral-900/70">
       <h3 class="font-semibold">Mission</h3>
       <p class="mt-2 text-sm text-neutral-700 dark:text-neutral-300">
         Help entrepreneurs and small to large teams streamline operations, automate routine work, and scale with confidence. As an EA/Chief of Staff with COO experience, I manage calendars, projects, and cross-functional teams, implement the right tools and SOPs, and turn goals into measurable outcomes. I also coach new traders toward disciplined, system-first approaches to protect capital and avoid costly mistakes.
@@ -175,7 +190,7 @@
     </article>
 
     <!-- Vision -->
-    <article data-reveal class="rounded-2xl border border-black/10 dark:border-white/10 p-6 bg-white/70 dark:bg-neutral-900/70">
+    <article class="rounded-2xl border border-black/10 dark:border-white/10 p-6 bg-white/70 dark:bg-neutral-900/70">
       <h3 class="font-semibold">Vision</h3>
       <p class="mt-2 text-sm text-neutral-700 dark:text-neutral-300">
         A resilient, data-driven business that grows from the ground up—clear workflows, smooth handoffs, and KPIs that Sales, IT, Production, and HR actually use. Clients feel cared for because operations run quietly and decisions are guided by metrics—not guesswork. For trading, a community of traders who stop system-hopping and commit to evidence-based strategies. Everyone has the space to do their best work.
@@ -183,14 +198,8 @@
     </article>
 
     <!-- How I can help -->
-    <article data-reveal class="rounded-2xl border border-black/10 dark:border-white/10 p-6 bg-white/70 dark:bg-neutral-900/70">
+    <article class="rounded-2xl border border-black/10 dark:border-white/10 p-6 bg-white/70 dark:bg-neutral-900/70">
       <h3 class="font-semibold">Goals & How I Help</h3>
-      <!-- <p class="mt-2 text-sm text-neutral-700 dark:text-neutral-300">
-        I have sat as (COO), trained sales and support teams, and built
-        practical tools—webpages, CRM/ERP flows, and MT4/5 EAs. I will listen first, design
-        a simple plan, and ship improvements you can feel: faster pages, clearer workflows,
-        and a repeatable trading/process rhythm you can trust.
-      </p> -->
       <ul class="mt-3 list-disc list-inside text-sm text-neutral-700 dark:text-neutral-300 space-y-1">
         <li>Listen & assess: Understand where you are today—processes, tools, KPIs, and constraints.</li>
         <li>Plan & prioritize: Co-design improvements with clear success metrics and timelines.</li>
@@ -202,36 +211,9 @@
         <li>Measure & iterate: Track results, review dashboards, and adjust based on what the numbers show.</li>
         <li>Outcome: You focus on growth and your strengths; I take care of the rest—efficiently, reliably, and data-driven.</li>
       </ul>
-      <!-- <div class="mt-5 flex flex-wrap gap-3">
-        <a href="#contact" class="rounded-2xl bg-brand-600 px-5 py-3 text-sm font-medium text-white hover:bg-brand-500">Let us work together</a>
-        <a href="mailto:{{ $page->email }}" class="rounded-2xl border border-black/10 dark:border-white/10 px-5 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10">Email me</a>
-      </div> -->
     </article>
   </div>
-
-  <h3 class="aces-head">The values I play by</h3>
-  <ul class="aces">
-    <li class="ace ace-red">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88 C18 62 6 44 6 28 C6 12 18 4 29 4 C39 4 47 10 50 19 C53 10 61 4 71 4 C82 4 94 12 94 28 C94 44 82 62 50 88Z" fill="currentColor"/></svg>
-      <h4>Respect</h4>
-      <p>I listen before I advise.</p>
-    </li>
-    <li class="ace">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 C70 26 94 40 94 60 C94 74 83 80 74 80 C65 80 58 76 54 69 C55 80 59 89 66 95 H34 C41 89 45 80 46 69 C42 76 35 80 26 80 C17 80 6 74 6 60 C6 40 30 26 50 4Z" fill="currentColor"/></svg>
-      <h4>Discipline</h4>
-      <p>The system beats the impulse.</p>
-    </li>
-    <li class="ace ace-red">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 C60 22 72 37 88 50 C72 63 60 78 50 98 C40 78 28 63 12 50 C28 37 40 22 50 2Z" fill="currentColor"/></svg>
-      <h4>Proof</h4>
-      <p>Numbers, not guesswork.</p>
-    </li>
-    <li class="ace">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 C63 4 72 13 72 25 C72 31 70 36 66 40 C71 37 75 36 79 36 C90 36 98 45 98 56 C98 68 89 76 78 76 C68 76 60 71 54 63 C55 77 59 88 67 95 H33 C41 88 45 77 46 63 C40 71 32 76 22 76 C11 76 2 68 2 56 C2 45 10 36 21 36 C25 36 29 37 34 40 C30 36 28 31 28 25 C28 13 37 4 50 4Z" fill="currentColor"/></svg>
-      <h4>Discretion</h4>
-      <p>What you share stays private.</p>
-    </li>
-  </ul>
+  </details>
 </section>
 
 {{-- ===== PROJECTS (client-side JSON + Alpine slider) ===== --}}
