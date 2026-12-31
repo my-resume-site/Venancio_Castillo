@@ -4,15 +4,15 @@
 <!-- HERO + INTRO (portrait stays pinned while the text scrolls over it) -->
 <section id="top" class="cine dark" data-cine>
   <div class="cine-stage" aria-hidden="true">
-    <div class="cine-glow"></div>
     <div class="cine-portrait"><img src="assets/img/hero-boss.webp" alt="" width="1152" height="864" fetchpriority="high"></div>
     <div class="cine-scrim"></div>
   </div>
 
   <div class="cine-flow">
-    <div class="cine-hero mx-auto max-w-6xl px-4">
+    <div class="cine-hero wide">
       <div class="cine-copy">
-        <p class="text-sm text-neutral-400">Hi there! This is <span class="font-semibold text-white">Venancio</span> Castillo</p>
+        <p class="text-xs text-neutral-400">Hi there! This is</p>
+        <p class="cine-name">Venancio <span class="text-neutral-400">Castillo</span></p>
         <h1 class="cine-title">
           <span class="sr-only">I build reliable systems for trading, web, and operations, so you get outcomes, not chaos.</span>
           <span aria-hidden="true">
@@ -21,10 +21,8 @@
             <span class="cine-line cine-accent"><span data-rotate="Trading|Web|Operations">Trading</span></span>
           </span>
         </h1>
-        <p class="mt-4 text-lg text-neutral-200">So you get outcomes, not chaos.</p>
         <div class="mt-6 flex flex-wrap gap-3">
           <a href="#contact" class="rounded-2xl bg-brand-600 px-5 py-3 text-sm font-medium text-white hover:bg-brand-500">Start a project</a>
-          <a href="#forex" class="rounded-2xl border border-white/20 px-5 py-3 text-sm font-medium text-white hover:bg-white/10">Know me more</a>
           <a href="assets/docs/resume.pdf"
              download="Venancio_Castillo_Resume.pdf"
              target="_blank" rel="noopener"
@@ -32,22 +30,49 @@
         </div>
       </div>
       <div class="cine-side">
-        <p class="text-xs uppercase tracking-[0.20em] text-neutral-400">Forex Trader • Operator • Trainer — Cebu, PH</p>
-        <p class="mt-4 text-sm text-neutral-300">
-          Full-stack operator (former COO) and profitable forex trader. I ship one-pagers,
+        <div>
+          <ul>
+            <li>Forex Trader</li>
+            <li>Operator</li>
+            <li>Trainer — Cebu, PH</li>
+          </ul>
+          <a href="#services">How can I help? <span aria-hidden="true">↓</span></a>
+        </div>
+        <p>
+          So you get outcomes, not chaos. Full-stack operator (former COO) and profitable forex trader. I ship one-pagers,
           wire up automations, and coach teams—while running a disciplined, risk-first FX process.
         </p>
       </div>
     </div>
 
-    <div class="cine-intro mx-auto max-w-6xl px-4">
-      <div class="cine-tiles">
-        <div><strong>8+</strong><span>Years in ops &amp; sales</span></div>
-        <div><strong>120+</strong><span>Projects shipped</span></div>
-        <div><strong>MT4/5</strong><span>EA &amp; systems</span></div>
-        <div><strong>COO</strong><span>Ops leadership &amp; training</span></div>
+    <div class="cine-intro wide">
+      <div>
+        <p class="text-lg leading-snug">Numbers and tools<br>behind my work</p>
+        @php
+          // Checkerboard: '' = gap, [big, small] = number, 'slug' => logo
+          $board = [
+            ['8+', 'Years in ops & sales'], '', '', '',
+            '', ['notion', 'Notion', 1], '', '',
+            ['120+', 'Projects shipped'], '', ['zapier', 'Zapier', 1], '',
+            '', ['MT4/5', 'EA & systems'], '', ['stripe', 'Stripe', 1],
+            ['laravel', 'Laravel', 1], '', ['COO', 'Ops leadership & training'], '',
+            '', ['github', 'GitHub', 1], '', ['asana', 'Asana', 1],
+          ];
+        @endphp
+        <div class="cine-tiles">
+          @foreach ($board as $t)
+            @if (!$t)
+              <div></div>
+            @elseif (isset($t[2]))
+              <div><img src="https://cdn.simpleicons.org/{{ $t[0] }}/a5a5aa" alt="" width="22" height="22" loading="lazy" onerror="this.remove()"><span>{{ $t[1] }}</span></div>
+            @else
+              <div><strong>{{ $t[0] }}</strong><span>{{ $t[1] }}</span></div>
+            @endif
+          @endforeach
+        </div>
       </div>
       <div class="cine-text" data-lightup>
+        <small>(Intro)</small>
         <p>Clients describe me as positive, driven, and curious. My focus is to keep you clear and creative while I turn goals into outcomes—delivering the right tools and better processes so work gets done more effectively and efficiently.</p>
         <p>As an entrepreneur and former Chief Operations Officer (four years), I understand what it takes to scale and why reliable day-to-day support matters. I’m currently applying the same systems mindset to forex, helping investors make their money work through disciplined processes.</p>
       </div>
@@ -667,33 +692,51 @@
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="sunrise">
-  <div class="mx-auto max-w-6xl px-4">
-    <div class="sunrise-grid">
-      <div>
-        <h2 class="text-3xl md:text-5xl font-semibold tracking-tight">Let's take your business to the next level.</h2>
-        <p class="mt-4 max-w-xl text-lg">Having me means you can focus on your strengths while I take care of the weaknesses holding you back.</p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a href="mailto:{{ $page->email }}?subject=Project%20inquiry&body=Hi%20Venancio,%0A%0AWhat%20do%20you%20need:"
-             class="rounded-2xl bg-neutral-950 px-5 py-3 text-sm font-medium text-white hover:bg-neutral-800">Email me</a>
-          <a href="{{ $page->whatsAppUrl }}"
-             class="rounded-2xl border border-neutral-950/40 px-5 py-3 text-sm font-medium hover:bg-black/5">WhatsApp</a>
-          <noscript>
-            <a href="{{ $page->calendarBookingUrl }}" class="rounded-2xl bg-neutral-950 px-5 py-3 text-sm font-medium text-white">Book a call</a>
-          </noscript>
+<section class="sunrise">
+  <span id="contact" class="sunrise-at"></span>
+  <div class="fin">
+    <div class="fin-sky"></div>
+    <div class="fin-mail marquee" aria-hidden="true">
+      <div>@for ($n = 0; $n < 6; $n++)<span>{!! str_replace('@', '<b>&#64;</b>', $page->email) !!}</span>@endfor</div>
+    </div>
+    <div class="fin-black"></div>
+    <div class="fin-chair"><img src="assets/img/hero-boss.webp" alt="" width="1152" height="864" loading="lazy"></div>
+    <img src="assets/img/contact-boss.webp" alt="Venancio Castillo Jr" width="500" height="830" class="fin-man" loading="lazy">
+    <div class="fin-copy wide">
+      <div class="fin-links">
+        <b>Work</b>
+        <a href="https://github.com/my-resume-site">GitHub</a>
+        <a href="assets/docs/resume.pdf" download="Venancio_Castillo_Resume.pdf">Résumé</a>
+        <b>Contact me</b>
+        <a href="mailto:{{ $page->email }}">Email</a>
+        <a href="{{ $page->whatsAppUrl }}">WhatsApp</a>
+        <a href="{{ $page->calendarBookingUrl }}" target="_blank" rel="noopener">Book a call</a>
+        <p>Got a project in mind?</p>
+        <h2>Let's take your business to the next level.</h2>
+      </div>
+      <div class="fin-say">
+        <div data-lightup="rise">
+          <p>Having me means you can focus on your strengths while I take care of the weaknesses holding you back.</p>
+          <p>I can run administration and operations—while keeping Sales on pace with its KPIs.</p>
+        </div>
+        <div class="fin-cta">
+          <a href="mailto:{{ $page->email }}?subject=Project%20inquiry&body=Hi%20Venancio,%0A%0AWhat%20do%20you%20need:">Email me</a>
+          <a href="{{ $page->whatsAppUrl }}">WhatsApp</a>
         </div>
       </div>
-      <img src="assets/img/contact-boss.webp" alt="Venancio Castillo Jr" width="500" height="830" class="sunrise-portrait" loading="lazy">
+    </div>
+    <div class="fin-end wide fin-off">
+      <p>Got a project in mind?</p>
+      <p class="cine-title">Let's <span class="cine-accent">talk</span></p>
     </div>
   </div>
+</section>
 
-  <div class="marquee" aria-hidden="true">
-    <div>@for ($n = 0; $n < 6; $n++)<span>{!! str_replace('@', '<b>&#64;</b>', $page->email) !!}</span>@endfor</div>
-  </div>
-
-  <div class="mx-auto max-w-6xl px-4 pb-20">
-    <h3 class="mt-12 text-xl font-semibold">Discovery Form — Short Intake (≈3–5 min)</h3>
-    <div class="mt-4">
+<section id="intake" class="intake">
+  <div class="mx-auto max-w-6xl px-4 pt-16 pb-20">
+    <h2 class="text-2xl font-semibold">Discovery Form</h2>
+    <p class="mt-2 text-neutral-400">Short intake (≈3–5 min)</p>
+    <div class="mt-8">
       <iframe src="{{ $page->formEmbedSrc }}" title="Discovery form" width="100%" height="1600" frameborder="0" marginheight="0" marginwidth="0">
         Loading…
       </iframe>

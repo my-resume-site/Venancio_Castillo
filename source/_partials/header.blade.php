@@ -1,9 +1,8 @@
 <a href="#main" class="skip">Skip to content</a>
 
 <header class="topbar">
-  <a href="#top" class="font-semibold tracking-tight text-white">
-    Venancio<span class="text-brand-accent">Castillo</span>
-  </a>
+  <div class="wide">
+  <a href="#top" class="brand">Venancio<span>Castillo</span></a>
   <div class="flex items-center gap-2 md:gap-3">
     <div class="max-[340px]:hidden"><span id="cal-button-mount"></span></div>
     <button
@@ -17,6 +16,7 @@
       <span x-text="dark ? '🌙' : '☀️'"></span>
       <span class="hidden md:inline" x-text="dark ? 'Dark' : 'Light'"></span>
     </button>
+  </div>
   </div>
 </header>
 

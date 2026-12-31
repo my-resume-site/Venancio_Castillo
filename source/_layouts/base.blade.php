@@ -2,17 +2,17 @@
 <html
   lang="en"
   x-data="{
-    dark: (localStorage.theme==='dark') ||
-          (!localStorage.theme && window.matchMedia('(prefers-color-scheme: dark)').matches)
+    dark: localStorage.theme !== 'light'
   }"
   x-init="
     document.documentElement.classList.toggle('dark', dark);
     $watch('dark', v => { document.documentElement.classList.toggle('dark', v); localStorage.theme = v ? 'dark' : 'light'; });
   "
-  class="scroll-smooth"
+  class="scroll-smooth dark"
 >
 <head>
   <meta charset="utf-8">
+  <script>if (localStorage.theme === 'light') document.documentElement.classList.remove('dark')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ $page->siteName }} — Portfolio</title>
   <meta name="description" content="Forex trader & operator. One-pager sites, hosting & deployments, CRM/ERP automations, and training.">
@@ -72,12 +72,19 @@
         items.forEach(([a, sec]) => { if (sec && sec.getBoundingClientRect().top <= innerHeight * .4) now = a; });
         items.forEach(([a]) => a === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
         pill.style.opacity = now ? 1 : 0;
+        // Is the page behind the menu bright here? (hero, blackout and the last section are always dark)
+        const root = document.documentElement, bar = document.querySelector('.topbar'), fin = document.querySelector('.sunrise');
+        const t = fin.getBoundingClientRect(), hero = document.getElementById('top').getBoundingClientRect().bottom > 32;
+        const sky = t.top < 32 && t.bottom > 32, past = t.bottom <= 32, night = document.querySelector('.fin').getBoundingClientRect().top <= 0;
+        bar.classList.toggle('on-light', !root.classList.contains('dark') && !hero && !past && !(sky && night));
+        bar.classList.toggle('on-sky', sky);
         if (now) { pill.style.width = now.offsetWidth + 'px'; pill.style.transform = `translateX(${now.offsetLeft}px)`; }
       };
       const queue = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
       addEventListener('scroll', queue, { passive: true });
       addEventListener('resize', queue);
       mark();
+      new MutationObserver(queue).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     });
   </script>
 
@@ -102,8 +109,8 @@
       }
 
       const cine = document.querySelector('[data-cine]');
-      const lit = [];
-      document.querySelectorAll('[data-lightup] p').forEach(p => {
+      const boxes = [...document.querySelectorAll('[data-lightup]')].map(box => ({ box, lit: [] }));
+      boxes.forEach(({ box, lit }) => box.querySelectorAll('p').forEach(p => {
         const parts = p.textContent.trim().split(/\s+/);
         p.textContent = '';
         parts.forEach((w, i) => {
@@ -113,18 +120,31 @@
           p.append(i ? ' ' : '', el);
           lit.push(el);
         });
-      });
+      }));
+      const sun = document.querySelector('.sunrise'), fin = document.querySelector('.fin');
+      const part = (q, from, to) => Math.min(1, Math.max(0, (q - from) / (to - from)));
 
       let queued = false;
       const update = () => {
         queued = false;
         const vh = window.innerHeight;
         if (cine) cine.style.setProperty('--p', Math.min(1, Math.max(0, -cine.getBoundingClientRect().top / vh)).toFixed(3));
-        if (lit.length) {
-          const box = document.querySelector('[data-lightup]').getBoundingClientRect();
-          const on = Math.round(lit.length * (vh * .72 - box.top) / (box.height + vh * .12));
+        const rise = fin.getBoundingClientRect().top;
+        boxes.forEach(({ box, lit }) => {
+          const r = box.getBoundingClientRect();
+          const on = box.dataset.lightup === 'rise'
+            ? Math.round(lit.length * (1 - rise / (vh * .45)))
+            : Math.round(lit.length * (vh * .72 - r.top) / (r.height + vh * .12));
           lit.forEach((el, i) => el.classList.toggle('on', i < on));
-        }
+        });
+        // Last scene: how far the pinned stage has been scrolled, split into its four beats
+        const s = sun.getBoundingClientRect(), pad = parseFloat(getComputedStyle(sun).paddingTop);
+        const q = Math.min(1, Math.max(0, -(s.top + pad) / (s.height - pad - vh)));
+        const beat = { a: part(q, .12, .4), k: part(q, .36, .56), b: part(q, .36, .84), c: part(q, .5, .76), d: part(q, .78, .92) };
+        for (const k in beat) sun.style.setProperty('--' + k, beat[k].toFixed(3));
+        fin.classList.toggle('set', q > 0);
+        document.querySelector('.fin-copy').classList.toggle('fin-off', beat.a > .7);
+        document.querySelector('.fin-end').classList.toggle('fin-off', beat.d === 0);
       };
       const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
       window.addEventListener('scroll', queue, { passive: true });
@@ -142,7 +162,7 @@
       if(target){
         calendar.schedulingButton.load({
           url: '{{ $page->calendarBookingUrl }}',
-          color: '#4F46E5',
+          color: '#D9300C',
           label: 'Book a call',
           target
         });
