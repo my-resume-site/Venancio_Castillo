@@ -266,7 +266,7 @@
   <!-- Inline JSON data you can edit -->
   <script id="projects-data" type="application/json">
   [
-    {"title":"Hubstaff Documentaion for client","desc":"Simple guide for staffs","meta":"Case study","img":"assets/img/projects/1.jpg","url":null,"tags":["Tailwind","CRM","Deploy"]},
+    {"title":"Hubstaff Documentation for client","desc":"Simple guide for staffs","meta":"Case study","img":"assets/img/projects/1.jpg","url":null,"tags":["Tailwind","CRM","Deploy"]},
     {"title":"Performance Evaluation","desc":"Thorough data-driven analysis","meta":"Ops system","img":"assets/img/projects/2.jpg","url":null,"tags":["Automation","CRM"]},
     {"title":"Author Pitch Deck","desc":"Branding + Design","meta":"Design system","img":"assets/img/projects/3.jpg","url":null,"tags":["Design","Web"]},
     {"title":"Author Guidelines","desc":"Simple guide for authors","meta":"Design system","img":"assets/img/projects/4.jpg","url":null,"tags":["Design","Web"]},
@@ -275,7 +275,7 @@
     {"title":"Business Proposal","desc":"Tapping opportunities","meta":"Deploy","img":"assets/img/projects/7.jpg","url":null,"tags":["Proposal","Pitchdeck"]},
     {"title":"Event Flyering","desc":"Digital Ads","meta":"Ops system","img":"assets/img/projects/8.jpg","url":null,"tags":["CRM","Automation"]},
     {"title":"Graphic Design Options","desc":"Design + Creation","meta":"Design","img":"assets/img/projects/9.jpg","url":null,"tags":["Training","Playbooks"]},
-    {"title":"Seasonal Project","desc":"Siezing every opportunity","meta":"Case Study","img":"assets/img/projects/10.jpg","url":null,"tags":["MT4/5","Backtests"]},
+    {"title":"Seasonal Project","desc":"Seizing every opportunity","meta":"Case Study","img":"assets/img/projects/10.jpg","url":null,"tags":["MT4/5","Backtests"]},
     {"title":"Character Dossier","desc":"Creative pack","meta":"Design","img":"assets/img/projects/11.jpg","url":null,"tags":["Tailwind","Copy"]},
     {"title":"Character Dossier","desc":"Creative pack","meta":"Design","img":"assets/img/projects/12.jpg","url":null,"tags":["PS","Premiere"]},
     {"title":"COC Creation","desc":"Ops metrics dashboard","meta":"Ops system","img":"assets/img/projects/13.jpg","url":null,"tags":["KPI","Automation"]},
@@ -393,7 +393,6 @@
     ['Facebook Messenger',  'messenger',         '#0084FF'],
     ['Google Chat',         'googlechat',        '#34A853'],
     ['Microsoft Outlook',   null,                '#0078D4', 'Ms'],
-    ['Zoom',                'zoom',              '#2D8CFF'],
     ['MS Remote Desktop',   null,                '#0078D4', 'RD'],
     ['TeamViewer',          'teamviewer',        '#0E8EE9'],
     ['AnyDesk',             'anydesk',           '#EF233C'],
