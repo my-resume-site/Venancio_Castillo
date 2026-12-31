@@ -17,7 +17,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ $page->siteName }} — Portfolio</title>
   <meta name="description" content="Forex trader & operator. One-pager sites, hosting & deployments, CRM/ERP automations, and training.">
-  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="80">🚀</text></svg>'>
+  <link rel="icon" href="assets/img/favicon.png" sizes="48x48" type="image/png">
+  <link rel="icon" href="assets/img/favicon.svg" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/touch-icon.png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script defer src="assets/js/alpine-3.17.6.min.js"></script>
 
