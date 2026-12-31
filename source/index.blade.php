@@ -1,64 +1,55 @@
 @extends('_layouts.base')
 
 @section('body')
-<!-- HERO -->
-<section id="top" class="relative overflow-hidden bg-aurora">
-  <div class="relative mx-auto max-w-6xl px-4 py-20 md:py-28">
-    <div class="grid md:grid-cols-2 gap-10 items-center">
-      <div>
-        <p class="text-xs uppercase tracking-[0.20em] text-neutral-600 dark:text-neutral-400">
-          Forex Trader • Operator • Trainer — Cebu, PH
-        </p>
-        <h1 class="mt-3 text-4xl md:text-6xl font-bold leading-tight">
-          I build reliable systems—<span class="text-brand-600">trading</span>, web, and operations—
-          so you get outcomes, not chaos.
+<!-- HERO + INTRO (portrait stays pinned while the text scrolls over it) -->
+<section id="top" class="cine dark" data-cine>
+  <div class="cine-stage" aria-hidden="true">
+    <div class="cine-glow"></div>
+    <div class="cine-portrait"><img src="assets/img/hero-portrait.webp" alt="" width="430" height="660" fetchpriority="high"></div>
+    <div class="cine-scrim"></div>
+  </div>
+
+  <div class="cine-flow">
+    <div class="cine-hero mx-auto max-w-6xl px-4">
+      <div class="cine-copy">
+        <p class="text-sm text-neutral-400">Hi there! This is <span class="font-semibold text-white">Venancio</span> Castillo</p>
+        <h1 class="cine-title">
+          <span class="sr-only">I build reliable systems for trading, web, and operations, so you get outcomes, not chaos.</span>
+          <span aria-hidden="true">
+            <span class="cine-line"><span>Reliable</span></span>
+            <span class="cine-line"><span>systems for</span></span>
+            <span class="cine-line cine-accent"><span data-rotate="Trading|Web|Operations">Trading</span></span>
+          </span>
         </h1>
-        <p class="mt-5 max-w-2xl text-neutral-700 dark:text-neutral-300">
-          Full-stack operator (former COO) and profitable forex trader. I ship one-pagers,
-          wire up automations, and coach teams—while running a disciplined, risk-first FX process.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
+        <p class="mt-4 text-lg text-neutral-200">So you get outcomes, not chaos.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
           <a href="#contact" class="rounded-2xl bg-brand-600 px-5 py-3 text-sm font-medium text-white hover:bg-brand-500">Start a project</a>
-          <a href="#forex" class="rounded-2xl border border-black/10 dark:border-white/10 px-5 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10">Know me more</a>
-          <!-- Résumé button restored -->
+          <a href="#forex" class="rounded-2xl border border-white/20 px-5 py-3 text-sm font-medium text-white hover:bg-white/10">Know me more</a>
           <a href="assets/docs/resume.pdf"
              download="Venancio_Castillo_Resume.pdf"
              target="_blank" rel="noopener"
-             class="rounded-2xl border border-black/10 dark:border-white/10 px-5 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10">
-            Download résumé (PDF)
-          </a>
+             class="rounded-2xl border border-white/20 px-5 py-3 text-sm font-medium text-white hover:bg-white/10">Download résumé (PDF)</a>
         </div>
       </div>
-
-      <div class="flex md:justify-end">
-        <img
-          src="assets/img/me.jpg"
-          srcset="assets/img/me.jpg 800w"
-          sizes="(min-width: 768px) 288px, 224px"
-          alt="Venancio Castillo Jr"
-          width="288" height="288"
-          class="w-56 h-56 md:w-72 md:h-72 object-cover rounded-2xl border border-black/10 dark:border-white/10 shadow-lg"
-        />
+      <div class="cine-side">
+        <p class="text-xs uppercase tracking-[0.20em] text-neutral-400">Forex Trader • Operator • Trainer — Cebu, PH</p>
+        <p class="mt-4 text-sm text-neutral-300">
+          Full-stack operator (former COO) and profitable forex trader. I ship one-pagers,
+          wire up automations, and coach teams—while running a disciplined, risk-first FX process.
+        </p>
       </div>
     </div>
 
-    <!-- quick stats -->
-    <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
-      <div class="rounded-2xl border border-black/10 dark:border-white/10 p-5">
-        <div class="text-2xl font-semibold">8+</div>
-        <div class="text-xs text-neutral-500 dark:text-neutral-400">Years in ops & sales</div>
+    <div class="cine-intro mx-auto max-w-6xl px-4">
+      <div class="cine-tiles">
+        <div><strong>8+</strong><span>Years in ops &amp; sales</span></div>
+        <div><strong>120+</strong><span>Projects shipped</span></div>
+        <div><strong>MT4/5</strong><span>EA &amp; systems</span></div>
+        <div><strong>COO</strong><span>Ops leadership &amp; training</span></div>
       </div>
-      <div class="rounded-2xl border border-black/10 dark:border-white/10 p-5">
-        <div class="text-2xl font-semibold">120+</div>
-        <div class="text-xs text-neutral-500 dark:text-neutral-400">Projects shipped</div>
-      </div>
-      <div class="rounded-2xl border border-black/10 dark:border-white/10 p-5">
-        <div class="text-2xl font-semibold">MT4/5</div>
-        <div class="text-xs text-neutral-500 dark:text-neutral-400">EA & systems</div>
-      </div>
-      <div class="rounded-2xl border border-black/10 dark:border-white/10 p-5">
-        <div class="text-2xl font-semibold">COO</div>
-        <div class="text-xs text-neutral-500 dark:text-neutral-400">Ops leadership & training</div>
+      <div class="cine-text" data-lightup>
+        <p>Clients describe me as positive, driven, and curious. My focus is to keep you clear and creative while I turn goals into outcomes—delivering the right tools and better processes so work gets done more effectively and efficiently.</p>
+        <p>As an entrepreneur and former Chief Operations Officer (four years), I understand what it takes to scale and why reliable day-to-day support matters. I’m currently applying the same systems mindset to forex, helping investors make their money work through disciplined processes.</p>
       </div>
     </div>
   </div>
@@ -84,10 +75,6 @@
           <p>On the operations side, I’ve led day-to-day execution across IT, Production, HR, and Sales—owning hiring and recruitment, service development (from design through production), tool selection and implementation, data security/compliance, and building the backbone of an organization: office setup and workflows, brand assets, KPIs, SOPs, and codes of conduct.</p>
 
           <p>On the sales side, I’ve directly overseen sales operations and worked closely with a Site Director/Center leadership to hit monthly, weekly, and daily KPIs. That includes pipeline hygiene, forecasting, lead routing, enablement (scripts, objection handling, cadences), incentive design, team coaching, and live dashboards—plus the operational follow-through that turns activity into revenue. Sales has been a core part of my career from the start, and I bring that builder’s mindset to every team I support.</p>
-
-          <p>Clients describe me as positive, driven, and curious. My focus is to keep you clear and creative while I turn goals into outcomes—delivering the right tools and better processes so work gets done more effectively and efficiently.</p>
-
-          <p>As an entrepreneur and former Chief Operations Officer (four years), I understand what it takes to scale and why reliable day-to-day support matters. I’m currently applying the same systems mindset to forex, helping investors make their money work through disciplined processes.</p>
 
           <p>If you’re looking for an Executive Assistant/Chief of Staff who can run administration and operations—while keeping Sales on pace with its KPIs—I’d love to connect.</p>
         </div>
@@ -680,34 +667,36 @@
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="mx-auto max-w-6xl px-4 py-20">
-  <div class="rounded-2xl border border-black/10 dark:border-white/10 p-6 bg-white/70 dark:bg-neutral-900/70">
-    <h2 class="text-2xl md:text-3xl font-semibold">Let's take your business to the next level.</h2>
-    <p class="mt-2 text-neutral-600 dark:text-neutral-300">Having me means you can focus on your strengths while I take care of the weaknesses holding you back.</p>
-
-    <div class="mt-6 flex flex-wrap gap-3">
-      <a href="mailto:{{ $page->email }}?subject=Project%20inquiry&body=Hi%20Venancio,%0A%0AWhat%20do%20you%20need:"
-         class="rounded-2xl border border-black/10 dark:border-white/10 px-5 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10">
-        Email me
-      </a>
-      <a href="{{ $page->whatsAppUrl }}"
-         class="rounded-2xl border border-black/10 dark:border-white/10 px-5 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10">
-        WhatsApp
-      </a>
-      <noscript>
-        <a href="{{ $page->calendarBookingUrl }}" class="rounded-2xl bg-brand-600 px-5 py-3 text-sm font-medium text-white">Book a call</a>
-      </noscript>
+<section id="contact" class="sunrise">
+  <div class="mx-auto max-w-6xl px-4">
+    <div class="sunrise-grid">
+      <div>
+        <h2 class="text-3xl md:text-5xl font-semibold tracking-tight">Let's take your business to the next level.</h2>
+        <p class="mt-4 max-w-xl text-lg">Having me means you can focus on your strengths while I take care of the weaknesses holding you back.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="mailto:{{ $page->email }}?subject=Project%20inquiry&body=Hi%20Venancio,%0A%0AWhat%20do%20you%20need:"
+             class="rounded-2xl bg-neutral-950 px-5 py-3 text-sm font-medium text-white hover:bg-neutral-800">Email me</a>
+          <a href="{{ $page->whatsAppUrl }}"
+             class="rounded-2xl border border-neutral-950/40 px-5 py-3 text-sm font-medium hover:bg-black/5">WhatsApp</a>
+          <noscript>
+            <a href="{{ $page->calendarBookingUrl }}" class="rounded-2xl bg-neutral-950 px-5 py-3 text-sm font-medium text-white">Book a call</a>
+          </noscript>
+        </div>
+      </div>
+      <img src="assets/img/contact-portrait.webp" alt="Venancio Castillo Jr" width="288" height="272" class="sunrise-portrait" loading="lazy">
     </div>
+  </div>
 
-    <h3 class="mt-10 font-semibold">Discovery Form — Short Intake (≈3–5 min)</h3>
+  <div class="marquee" aria-hidden="true">
+    <div>@for ($n = 0; $n < 6; $n++)<span>{!! str_replace('@', '<b>&#64;</b>', $page->email) !!}</span>@endfor</div>
+  </div>
+
+  <div class="mx-auto max-w-6xl px-4 pb-20">
+    <h3 class="mt-12 text-xl font-semibold">Discovery Form — Short Intake (≈3–5 min)</h3>
     <div class="mt-4">
-      <iframe src="{{ $page->formEmbedSrc }}" width="100%" height="1600" frameborder="0" marginheight="0" marginwidth="0">
+      <iframe src="{{ $page->formEmbedSrc }}" title="Discovery form" width="100%" height="1600" frameborder="0" marginheight="0" marginwidth="0">
         Loading…
       </iframe>
-    </div>
-
-    <div class="mt-6">
-      <span id="cal-button-mount"></span>
     </div>
   </div>
 </section>

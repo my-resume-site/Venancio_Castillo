@@ -45,6 +45,58 @@
     });
   </script>
 
+  <!-- Cinematic hero: rotating word, pinned portrait, words that light up on scroll -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; // no sliding for these visitors
+
+      const rot = document.querySelector('[data-rotate]');
+      if (rot) {
+        const words = rot.dataset.rotate.split('|');
+        let n = 0;
+        setInterval(() => {
+          if (document.hidden) return;
+          rot.className = 'is-out';
+          setTimeout(() => {
+            n = (n + 1) % words.length;
+            rot.textContent = words[n];
+            rot.className = 'is-in';
+          }, calm ? 0 : 350);
+        }, 2600);
+      }
+
+      const cine = document.querySelector('[data-cine]');
+      const lit = [];
+      document.querySelectorAll('[data-lightup] p').forEach(p => {
+        const parts = p.textContent.trim().split(/\s+/);
+        p.textContent = '';
+        parts.forEach((w, i) => {
+          const el = document.createElement('span');
+          el.className = 'lit-word';
+          el.textContent = w;
+          p.append(i ? ' ' : '', el);
+          lit.push(el);
+        });
+      });
+
+      let queued = false;
+      const update = () => {
+        queued = false;
+        const vh = window.innerHeight;
+        if (cine) cine.style.setProperty('--p', Math.min(1, Math.max(0, -cine.getBoundingClientRect().top / vh)).toFixed(3));
+        if (lit.length) {
+          const box = document.querySelector('[data-lightup]').getBoundingClientRect();
+          const on = Math.round(lit.length * (vh * .72 - box.top) / (box.height + vh * .12));
+          lit.forEach((el, i) => el.classList.toggle('on', i < on));
+        }
+      };
+      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      update();
+    });
+  </script>
+
   <!-- Google Calendar booking button (popup) -->
   <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
   <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
@@ -54,7 +106,7 @@
       if(target){
         calendar.schedulingButton.load({
           url: '{{ $page->calendarBookingUrl }}',
-          color: '#4F46E5',
+          color: '#D9360B',
           label: 'Book a call',
           target
         });
