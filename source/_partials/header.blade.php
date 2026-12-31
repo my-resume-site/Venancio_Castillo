@@ -1,57 +1,32 @@
-<header x-data="{ open: false }" @keydown.escape.window="open = false" class="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-white/70 dark:supports-[backdrop-filter]:bg-neutral-950/70 border-b border-black/5 dark:border-white/10">
-  <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
-    <a href="#top" class="font-semibold tracking-tight">
-      Venancio<span class="text-brand-600">Castillo</span>
-    </a>
+<a href="#main" class="skip">Skip to content</a>
 
-    <nav class="hidden md:flex gap-6 text-sm">
-      <a href="#forex"      class="hover:text-brand-600">About me</a>
-      <a href="#experience" class="hover:text-brand-600">Mission</a>
-      <a href="#projects"   class="hover:text-brand-600">Projects</a>
-      <a href="#skills"     class="hover:text-brand-600">Tools</a>  
-      <a href="#services"   class="hover:text-brand-600">Services</a> 
-      <a href="#contact"    class="hover:text-brand-600">Contact</a>
-      <!-- Résumé (opens/downloads PDF from /assets/docs/resume.pdf) -->
-      <!-- <a href="assets/docs/resume.pdf"
-         download="Venancio_Castillo_Resume.pdf"
-         target="_blank" rel="noopener"
-         class="hover:text-brand-600">Résumé</a> -->
-    </nav>
-
-    <div class="flex items-center gap-2 md:gap-3">
-      <div class="max-[359px]:hidden"><span id="cal-button-mount"></span></div>
-      <button
-        @click="dark = !dark"
-        :aria-pressed="dark.toString()"
-        class="rounded-xl border border-black/10 dark:border-white/15 px-3 py-2 text-xs
-               hover:bg-black/5 dark:hover:bg-white/10"
-        title="Toggle dark mode"
-      >
-        <span x-text="dark ? '🌙' : '☀️'"></span>
-        <span class="hidden md:inline" x-text="dark ? 'Dark' : 'Light'"></span>
-      </button>
-      <button
-        type="button"
-        @click="open = !open"
-        :aria-expanded="open.toString()"
-        aria-controls="mobile-menu"
-        aria-label="Menu"
-        class="md:hidden rounded-xl border border-black/10 dark:border-white/15 px-3 py-2 text-xs
-               hover:bg-black/5 dark:hover:bg-white/10"
-      >
-        <span x-text="open ? '✕' : '☰'">☰</span>
-      </button>
-    </div>
+<header class="topbar">
+  <a href="#top" class="font-semibold tracking-tight text-white">
+    Venancio<span class="text-brand-accent">Castillo</span>
+  </a>
+  <div class="flex items-center gap-2 md:gap-3">
+    <div class="max-[340px]:hidden"><span id="cal-button-mount"></span></div>
+    <button
+      type="button"
+      @click="themeSpread($event, () => dark = !dark)"
+      :aria-pressed="dark.toString()"
+      class="topbar-btn"
+      aria-label="Toggle dark mode"
+      title="Toggle dark mode"
+    >
+      <span x-text="dark ? '🌙' : '☀️'"></span>
+      <span class="hidden md:inline" x-text="dark ? 'Dark' : 'Light'"></span>
+    </button>
   </div>
-
-  <!-- Mobile menu -->
-  <nav id="mobile-menu" x-show="open" style="display:none" @click="open = false"
-       class="md:hidden border-t border-black/5 dark:border-white/10 bg-white dark:bg-neutral-950 px-4 py-2 text-sm">
-    <a href="#forex"      class="block py-3 hover:text-brand-600">About me</a>
-    <a href="#experience" class="block py-3 hover:text-brand-600">Mission</a>
-    <a href="#projects"   class="block py-3 hover:text-brand-600">Projects</a>
-    <a href="#skills"     class="block py-3 hover:text-brand-600">Tools</a>
-    <a href="#services"   class="block py-3 hover:text-brand-600">Services</a>
-    <a href="#contact"    class="block py-3 hover:text-brand-600">Contact</a>
-  </nav>
 </header>
+
+<!-- Floating dock: text pills on desktop, icon bar on phones -->
+<nav class="dock" aria-label="Sections" data-dock>
+  <i aria-hidden="true"></i>
+  <a href="#forex"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>About me</span></a>
+  <a href="#experience"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/></svg><span>Mission</span></a>
+  <a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg><span>Projects</span></a>
+  <a href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.2L3.5 17.4a2.2 2.2 0 0 0 3.1 3.1l5.7-5.7a4 4 0 0 0 5.2-5.3l-2.6 2.6-2.6-.4-.4-2.6z"/></svg><span>Tools</span></a>
+  <a href="#services"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8.5 7V5.5A2.5 2.5 0 0 1 11 3h2a2.5 2.5 0 0 1 2.5 2.5V7M3 12.5h18"/></svg><span>Services</span></a>
+  <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 17h-8l-5 4v-4H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 5z"/></svg><span>Contact</span></a>
+</nav>

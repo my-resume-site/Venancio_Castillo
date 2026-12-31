@@ -27,7 +27,7 @@
 <body class="bg-neutral-50 text-neutral-900 selection:bg-brand-600/20 dark:bg-neutral-950 dark:text-neutral-100">
   @include('_partials.header')
 
-  <main>
+  <main id="main">
     @yield('body')
   </main>
 
@@ -42,6 +42,39 @@
         entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('inview'); });
       }, {threshold:.1, rootMargin:'0px 0px -10% 0px'});
       els.forEach(el => io.observe(el));
+    });
+  </script>
+
+  <!-- Dock highlight + theme change that spreads out from the button -->
+  <script>
+    function themeSpread(e, change) {
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!document.startViewTransition || calm) return change();
+      const r = e.currentTarget.getBoundingClientRect(), root = document.documentElement;
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      root.style.setProperty('--ts-x', x + 'px');
+      root.style.setProperty('--ts-y', y + 'px');
+      root.style.setProperty('--ts-max', Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 150 + 'px');
+      root.classList.add('theme-spread');
+      document.startViewTransition(() => { change(); return new Promise(ok => setTimeout(ok, 0)); })
+        .finished.finally(() => root.classList.remove('theme-spread'));
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const dock = document.querySelector('[data-dock]'), pill = dock.querySelector('i');
+      const items = [...dock.querySelectorAll('a')].map(a => [a, document.querySelector(a.hash)]);
+      let queued = false;
+      const mark = () => {
+        queued = false;
+        let now = null;
+        items.forEach(([a, sec]) => { if (sec && sec.getBoundingClientRect().top <= innerHeight * .4) now = a; });
+        items.forEach(([a]) => a === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+        pill.style.opacity = now ? 1 : 0;
+        if (now) { pill.style.width = now.offsetWidth + 'px'; pill.style.transform = `translateX(${now.offsetLeft}px)`; }
+      };
+      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
+      addEventListener('scroll', queue, { passive: true });
+      addEventListener('resize', queue);
+      mark();
     });
   </script>
 
@@ -106,7 +139,7 @@
       if(target){
         calendar.schedulingButton.load({
           url: '{{ $page->calendarBookingUrl }}',
-          color: '#D9360B',
+          color: '#4F46E5',
           label: 'Book a call',
           target
         });

@@ -9,8 +9,9 @@ module.exports = {
     extend: {
       colors: {
         brand: {
-          500: '#F0461A',
-          600: '#D9360B'
+          500: '#6366F1',
+          600: '#4F46E5',
+          accent: '#8B83FF'
         }
       }
     }
