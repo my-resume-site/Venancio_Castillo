@@ -186,148 +186,165 @@
 </section>
 
 {{-- ===== PROJECTS (client-side JSON + Alpine slider) ===== --}}
-<section id="projects" class="mx-auto max-w-6xl px-4 py-20">
-  <h2 class="text-2xl md:text-3xl font-semibold">Projects & Certificates</h2>
-  <p class="mt-2 text-neutral-600 dark:text-neutral-300">A sneak-peek to my projects done and certificates acquired</p>
+<section id="projects" class="cases">
+  @php
+    // One line per project: [picture number, title, what it is, group]. The first six show before "Open all files".
+    $cases = [
+      [7,  'Business Proposal',                 'Tapping opportunities: the Better Bound Printing pitch deck', 'Design'],
+      [2,  'Performance Evaluation',            'Thorough data-driven analysis: business study and report', 'Operations'],
+      [5,  'Digital Marketing',                 'Creation and training: a digital consulting deck', 'Design'],
+      [13, 'Code of Conduct',                   'Company rulebook for Better Bound', 'Operations'],
+      [17, 'MT4 Custom EAs',                    'Expert advisors for MetaTrader 4', 'Trading'],
+      [4,  'Author Guidelines',                 'Simple guide for authors', 'Design'],
+      [10, 'Seasonal Project',                  'Seizing every opportunity: serenade event campaign', 'Design'],
+      [8,  'Event Flyering',                    'Digital ads', 'Design'],
+      [14, 'Sales Training',                    'Training deck and playbook', 'Operations'],
+      [1,  'Hubstaff Documentation',            'Simple guide for staff', 'Operations'],
+      [6,  'Business Outlook',                  'Thorough data-driven analysis', 'Operations'],
+      [15, 'MT4 Currency Strength Indicator',   'Scores each currency pair in MetaTrader 4', 'Trading'],
+      [16, 'MT4 Chart Indicator',               'Projected levels drawn on the chart in MetaTrader 4', 'Trading'],
+      [11, 'Character Dossier: Unleashed',      'Creative pack', 'Design'],
+      [12, 'Character Dossier: Sheperds of Destiny', 'Creative pack', 'Design'],
+      [3,  'Author Pitch Deck',                 'Branding and design', 'Design'],
+      [9,  'Graphic Design Options',            'Character design and creation', 'Design'],
+    ];
+    $groups = array_count_values(array_column($cases, 3));
+  @endphp
 
-  <div
-    x-data="projectsCarousel()"
-    x-init="init()"
-    @keydown.left.prevent="prev()" @keydown.right.prevent="next()"
-    tabindex="0"
-    class="mt-8 relative rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 bg-white/60 dark:bg-neutral-900/60"
-    @pointerdown="onDown($event)" @pointerup="onUp($event)"
-    @touchstart.passive="onDown($event)" @touchend.passive="onUp($event)"
-  >
-    <template x-if="items.length === 0">
-      <div class="p-5 text-sm text-neutral-500 dark:text-neutral-400">
-        Add items below in <code class="px-1 py-0.5 rounded bg-black/5 dark:bg-white/10">#projects-data</code>.
-      </div>
-    </template>
-
-    <div class="relative overflow-hidden" x-show="items.length">
-      <div
-        x-ref="track"
-        class="flex transition-transform duration-500 ease-[cubic-bezier(.22,.61,.36,1)] will-change-transform"
-      >
-        <template x-for="(p, idx) in items" :key="idx">
-          <article
-            class="w-full shrink-0 grid md:grid-cols-2 gap-8 items-center content-center p-6 md:p-8 lg:p-10 min-h-[460px]"
-            aria-roledescription="slide"
-          >
-            <div class="order-2 md:order-1 md:justify-self-center self-center text-left max-w-xl w-full">
-              <h3 class="text-xl md:text-2xl font-semibold" x-text="p.title"></h3>
-              <p class="mt-3 text-neutral-700 dark:text-neutral-300" x-text="p.desc"></p>
-              <template x-if="p.meta">
-                <div class="mt-4 text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400" x-text="p.meta"></div>
-              </template>
-
-              <template x-if="p.tags && p.tags.length">
-                <div class="mt-4 flex flex-wrap gap-2">
-                  <template x-for="(t, ti) in p.tags" :key="ti">
-                    <span class="text-xs px-2 py-1 rounded-full border border-black/10 dark:border-white/10 text-neutral-600 dark:text-neutral-300" x-text="t"></span>
-                  </template>
-                </div>
-              </template>
-
-              <template x-if="p.url">
-                <div class="mt-5">
-                  <a :href="p.url" class="text-sm text-brand-600 hover:underline" target="_blank" rel="noopener">View case study →</a>
-                </div>
-              </template>
-            </div>
-
-            <div class="order-1 md:order-2 md:justify-self-center">
-              <img
-                :src="p.img"
-                :alt="p.title || ''"
-                width="800" height="600"
-                class="w-full aspect-[4/3] object-cover rounded-xl border border-black/10 dark:border-white/10 shadow"
-                loading="lazy"
-              />
-            </div>
-          </article>
-        </template>
+  <div class="wide">
+    <div class="cases-head">
+      <h2 class="text-2xl md:text-3xl font-semibold">Projects & Certificates</h2>
+      <div class="show-tabs" role="group" aria-label="Filter projects">
+        <button type="button" data-group="" aria-pressed="true">All <sup>{{ count($cases) }}</sup></button>
+        @foreach ($groups as $g => $n)
+          <button type="button" data-group="{{ $g }}" aria-pressed="false">{{ $g }} <sup>{{ $n }}</sup></button>
+        @endforeach
       </div>
     </div>
 
-    <!-- Prev / Next -->
-    <button
-      @click="prev()" aria-label="Previous"
-      class="absolute left-3 top-1/2 -translate-y-1/2 rounded-full border border-black/10 dark:border-white/10 bg-white/70 dark:bg-neutral-900/70 px-3 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10"
-      x-show="items.length"
-    >‹</button>
-    <button
-      @click="next()" aria-label="Next"
-      class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-black/10 dark:border-white/10 bg-white/70 dark:bg-neutral-900/70 px-3 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10"
-      x-show="items.length"
-    >›</button>
+    <ol class="case-list">
+      @foreach ($cases as $n => $c)
+        <li data-group="{{ $c[3] }}" @if ($n > 5) hidden @endif>
+          <button type="button" class="case" data-case="{{ $n }}">
+            <span class="case-no">{{ sprintf('%02d', $n + 1) }}.</span>
+            <img src="assets/img/projects/case-{{ $c[0] }}.webp" alt="" loading="lazy">
+            <strong>{{ $c[1] }}</strong>
+            <span class="case-what">{{ $c[2] }}</span>
+            <span class="case-kind">{{ $c[3] }}</span>
+            <span class="case-go" aria-hidden="true">↗</span>
+          </button>
+        </li>
+      @endforeach
+    </ol>
+    <button type="button" class="case-more" data-more>Open all {{ count($cases) }} files</button>
 
-    <!-- Dots -->
-    <div class="absolute bottom-3 left-0 right-0 flex items-center justify-center gap-2" x-show="items.length">
-      <template x-for="(_, idx) in items" :key="idx">
-        <button
-          class="h-2.5 w-2.5 rounded-full border border-black/20 dark:border-white/20"
-          :class="i===idx ? 'bg-brand-600' : 'bg-white/70 dark:bg-neutral-800'"
-          @click="go(idx)"
-          :aria-label="`Go to slide ${idx+1}`"></button>
-      </template>
+    <div class="cert">
+      <button type="button" data-cert aria-label="Enlarge the EF SET English Certificate"><img src="assets/img/projects/case-18.webp" alt="EF SET English Certificate, Venancio Castillo, 63/100, C1 Advanced" width="900" height="766" loading="lazy"></button>
+      <div>
+        <p class="case-kind">Certificate</p>
+        <h3>EF SET English Certificate</h3>
+        <p>C1 Advanced, 63/100. Reading, listening, writing and speaking.</p>
+      </div>
     </div>
   </div>
 
-  <!-- Inline JSON data you can edit -->
-  <script id="projects-data" type="application/json">
-  [
-    {"title":"Hubstaff Documentation for client","desc":"Simple guide for staffs","meta":"Case study","img":"assets/img/projects/1.jpg","url":null,"tags":["Tailwind","CRM","Deploy"]},
-    {"title":"Performance Evaluation","desc":"Thorough data-driven analysis","meta":"Ops system","img":"assets/img/projects/2.jpg","url":null,"tags":["Automation","CRM"]},
-    {"title":"Author Pitch Deck","desc":"Branding + Design","meta":"Design system","img":"assets/img/projects/3.jpg","url":null,"tags":["Design","Web"]},
-    {"title":"Author Guidelines","desc":"Simple guide for authors","meta":"Design system","img":"assets/img/projects/4.jpg","url":null,"tags":["Design","Web"]},
-    {"title":"Digital Marketing","desc":"Creation + Training","meta":"Ops system","img":"assets/img/projects/5.jpg","url":null,"tags":["Design","Web"]},
-    {"title":"Business Outlook","desc":"Thorough data-driven analysis","meta":"Case study","img":"assets/img/projects/6.jpg","url":null,"tags":["Ops","SOPs"]},
-    {"title":"Business Proposal","desc":"Tapping opportunities","meta":"Deploy","img":"assets/img/projects/7.jpg","url":null,"tags":["Proposal","Pitchdeck"]},
-    {"title":"Event Flyering","desc":"Digital Ads","meta":"Ops system","img":"assets/img/projects/8.jpg","url":null,"tags":["CRM","Automation"]},
-    {"title":"Graphic Design Options","desc":"Design + Creation","meta":"Design","img":"assets/img/projects/9.jpg","url":null,"tags":["Training","Playbooks"]},
-    {"title":"Seasonal Project","desc":"Seizing every opportunity","meta":"Case Study","img":"assets/img/projects/10.jpg","url":null,"tags":["MT4/5","Backtests"]},
-    {"title":"Character Dossier","desc":"Creative pack","meta":"Design","img":"assets/img/projects/11.jpg","url":null,"tags":["Tailwind","Copy"]},
-    {"title":"Character Dossier","desc":"Creative pack","meta":"Design","img":"assets/img/projects/12.jpg","url":null,"tags":["PS","Premiere"]},
-    {"title":"COC Creation","desc":"Ops metrics dashboard","meta":"Ops system","img":"assets/img/projects/13.jpg","url":null,"tags":["KPI","Automation"]},
-    {"title":"Sales Training","desc":"Training deck + playbook","meta":"Ops system","img":"assets/img/projects/14.jpg","url":null,"tags":["Design","System"]},
-    {"title":"MT4 Custom Indicators","desc":"Profitable trading playbook","meta":"Trading","img":"assets/img/projects/15.jpg","url":null,"tags":["Trading","System"]},
-    {"title":"MT4 Custom Indicators","desc":"Profitable trading playbook","meta":"Trading","img":"assets/img/projects/16.jpg","url":null,"tags":["Trading","System"]},
-    {"title":"MT4 Custom EAs","desc":"Profitable trading playbook","meta":"Trading","img":"assets/img/projects/17.jpg","url":null,"tags":["Trading","System"]},
-    {"title":"EF SET English Certificate","desc":"C1 Advanced","meta":"EF SET","img":"assets/img/projects/18.jpg","url":null,"tags":["EFSET","Certificate"]}
-  ]
-  </script>
+  <div class="case-peek" aria-hidden="true"><img src="assets/img/projects/case-7.webp" alt="" loading="lazy"></div>
 
-  <!-- Alpine component for the slider -->
+  <dialog class="file" aria-labelledby="file-title">
+    <div class="file-tab"><span data-f="no"></span></div>
+    <div class="file-body">
+      <div class="file-photo"><img alt=""></div>
+      <div class="file-notes">
+        <p class="case-kind" data-f="kind"></p>
+        <h3 id="file-title" data-f="title"></h3>
+        <p data-f="what"></p>
+        <a href="#contact" data-close>Start a project like this</a>
+        <div class="file-nav">
+          <button type="button" data-step="-1" aria-label="Previous file">‹</button>
+          <button type="button" data-step="1" aria-label="Next file">›</button>
+          <button type="button" data-close>Close file</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <script>
-    function projectsCarousel(){
-      return {
-        items: [],
-        i: 0, t: null, track: null, startX: null,
-        interval: 4500,
-        init(){
-          try {
-            const el = document.getElementById('projects-data');
-            this.items = el ? JSON.parse(el.textContent) : [];
-          } catch(e) { this.items = []; }
-          this.$nextTick(()=>{ this.track = this.$refs.track; this.play(); });
-        },
-        play(){ this.stop(); if(this.items.length>1) this.t = setInterval(()=>this.next(), this.interval); },
-        stop(){ if(this.t) clearInterval(this.t); },
-        go(n){ if(!this.items.length) return; this.i = (n + this.items.length) % this.items.length; this._translate(); this.play(); },
-        next(){ this.go(this.i + 1); },
-        prev(){ this.go(this.i - 1); },
-        _translate(){ if(this.track) this.track.style.transform = `translate3d(-${this.i * 100}%,0,0)`; },
-        onDown(e){ this.startX = (e.touches?.[0] || e).clientX; this.stop(); },
-        onUp(e){
-          const endX = (e.changedTouches?.[0] || e).clientX;
-          const dx = endX - (this.startX ?? endX);
-          if (dx > 40) this.prev(); else if (dx < -40) this.next();
-          this.play(); this.startX = null;
-        }
-      }
-    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const box = document.getElementById('projects'), rows = [...box.querySelectorAll('.case')], items = rows.map(r => r.parentNode);
+      const tabs = [...box.querySelectorAll('.show-tabs button')], more = box.querySelector('[data-more]');
+      const peek = box.querySelector('.case-peek'), peekImg = peek.firstElementChild, file = box.querySelector('.file');
+      const f = k => file.querySelector(`[data-f="${k}"]`), calm = () => document.documentElement.classList.contains('calm');
+      let group = '', open = false, at = 0;
+
+      const list = () => {
+        items.forEach((li, i) => { li.hidden = group ? li.dataset.group !== group : !open && i > 5; });
+        more.hidden = !!group || open;
+        tabs.forEach(t => t.setAttribute('aria-pressed', t.dataset.group === group));
+      };
+      tabs.forEach(t => t.addEventListener('click', () => { group = t.dataset.group; list(); }));
+      more.addEventListener('click', () => { open = true; list(); rows[6].focus({ preventScroll: true }); });
+
+      // Fetch the pictures as the section comes near, so hovering is instant
+      new IntersectionObserver(([e], io) => {
+        if (!e.isIntersecting) return;
+        io.disconnect(); rows.forEach(r => { r.querySelector('img').loading = 'eager'; new Image().src = r.querySelector('img').src; });
+      }, { rootMargin: '600px' }).observe(box);
+
+      // Picture that follows the mouse
+      let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+      const glide = () => {
+        const k = calm() ? 1 : .16; x += (tx - x) * k; y += (ty - y) * k;
+        peek.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) rotate(${Math.max(-7, Math.min(7, (tx - x) * .05))}deg)`;
+        raf = peek.classList.contains('on') || Math.abs(tx - x) > .5 ? requestAnimationFrame(glide) : 0;
+      };
+      const aim = (r, e) => { // just under the row, or above it near the bottom of the screen, so the row stays readable
+        const w = peek.offsetWidth / 2 + 12, h = peek.offsetHeight / 2 + 10, b = r.getBoundingClientRect();
+        tx = Math.min(innerWidth - w, Math.max(w, e.clientX + w * .6));
+        ty = b.bottom + h * 2 < innerHeight ? b.bottom + h : b.top - h;
+      };
+      rows.forEach(r => {
+        r.addEventListener('pointerenter', e => {
+          if (e.pointerType !== 'mouse') return;
+          peekImg.src = r.querySelector('img').src;
+          aim(r, e);
+          if (!peek.classList.contains('on')) { x = tx; y = ty + 30; }
+          peek.classList.add('on'); if (!raf) raf = requestAnimationFrame(glide);
+        });
+        r.addEventListener('pointermove', e => {
+          aim(r, e);
+        });
+        r.addEventListener('pointerleave', () => peek.classList.remove('on'));
+      });
+      addEventListener('scroll', () => peek.classList.remove('on'), { passive: true });
+
+      // Opened file
+      const fill = i => {
+        at = i; const r = rows[i], img = file.querySelector('.file-photo img');
+        img.src = r.querySelector('img').src; img.alt = r.querySelector('strong').textContent;
+        f('no').textContent = 'Case file ' + String(i + 1).padStart(2, '0');
+        f('kind').textContent = r.querySelector('.case-kind').textContent;
+        f('title').textContent = r.querySelector('strong').textContent;
+        f('what').textContent = r.querySelector('.case-what').textContent;
+        file.classList.remove('cert-view', 'in'); void file.offsetWidth; file.classList.add('in');
+      };
+      const step = d => {
+        if (file.classList.contains('cert-view')) return;
+        const pool = rows.map((_, i) => i).filter(i => !group || items[i].dataset.group === group);
+        fill(pool[(pool.indexOf(at) + d + pool.length) % pool.length]);
+      };
+      rows.forEach((r, i) => r.addEventListener('click', () => { peek.classList.remove('on'); fill(i); file.showModal(); }));
+      box.querySelector('[data-cert]').addEventListener('click', () => {
+        const c = box.querySelector('.cert'), img = file.querySelector('.file-photo img');
+        img.src = c.querySelector('img').src; img.alt = c.querySelector('img').alt;
+        f('no').textContent = 'Certificate'; f('kind').textContent = 'EF SET';
+        f('title').textContent = c.querySelector('h3').textContent; f('what').textContent = c.querySelector('div p:last-child').textContent;
+        file.classList.remove('in'); file.classList.add('cert-view'); void file.offsetWidth; file.classList.add('in'); file.showModal();
+      });
+      file.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => step(+b.dataset.step)));
+      file.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => file.close()));
+      file.addEventListener('click', e => { if (e.target === file) file.close(); });
+      file.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+    });
   </script>
 </section>
 {{-- ===== /PROJECTS ===== --}}

@@ -196,6 +196,81 @@ main a[class~="px-5"]{border-radius:999px}
 main a[class~="px-5"],.dock a,.topbar-btn{transition:transform .12s,color .2s,background-color .2s,opacity .2s}
 main a[class~="px-5"]:active,.dock a:active,.topbar-btn:active{transform:scale(.96)}
 
+/* ===== Projects: numbered case files, a picture that follows the mouse, and a folder that opens ===== */
+.cases{position:relative;padding:5rem 0;--line:rgba(40,20,10,.16);--soft:#6d625b;--rim:#d9300c;--paper:#fffaf3;--folder:#e3cfae;--ink2:#171211}
+html.dark .cases{--line:rgba(255,255,255,.12);--soft:#9b9ba1;--rim:#ff4316;--paper:#17181c;--folder:#2a1d19;--ink2:#fff}
+.cases-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem 3rem}
+.cases-head .show-tabs{margin:0}
+.cases sup{font-size:.7em;margin-left:.15em;opacity:.7}
+.case-list{margin-top:2rem;border-top:1px solid var(--line)}
+.case-list li{border-bottom:1px solid var(--line)}
+.case-list li[hidden]{display:none}
+.case{position:relative;width:100%;display:grid;grid-template-columns:4rem minmax(0,1.25fr) minmax(0,1fr) 7rem 1.5rem;gap:1.25rem;align-items:center;padding:1.35rem 0;text-align:left;transition:opacity .25s,padding .35s cubic-bezier(.2,.8,.2,1)}
+.case::before{content:"";position:absolute;inset:0 -1.25rem;z-index:-1;background:linear-gradient(90deg,var(--rim),transparent 85%);opacity:0;transform:scaleX(.6);transform-origin:0 50%;transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.case-list{isolation:isolate}
+.case img{display:none}
+.case-no{font-size:1rem;color:var(--soft)}
+.case strong{font-size:clamp(1.35rem,2.7vw,2.35rem);line-height:1.08;letter-spacing:-.035em;font-weight:600}
+.case-what{font-size:.9rem;line-height:1.45;color:var(--soft)}
+.case-kind{font-size:.8rem;color:var(--soft)}
+.case-go{font-size:1.2rem;color:var(--rim);transition:transform .3s}
+@media (hover:hover){
+  .case-list:hover .case:not(:hover){opacity:.38}
+  .case:hover{padding-left:1rem;color:#fff}
+  .case:hover::before{opacity:.9;transform:none}
+  .case:hover .case-no,html.dark .case:hover .case-go{color:#fff}
+  .case:hover .case-go{transform:translate(4px,-4px)}
+  html:not(.dark) .case:hover :is(.case-what,.case-kind){color:#3a2a22}
+  html.dark .case:hover :is(.case-what,.case-kind){color:#e6dcd8}
+}
+.case-more{display:block;margin:2rem auto 0;padding:.7rem 1.2rem;border-radius:999px;border:1px solid var(--line);font-size:.875rem}
+.case-more[hidden]{display:none}
+.case-more:hover{border-color:var(--rim)}
+.case-peek{position:fixed;left:0;top:0;z-index:48;width:clamp(16rem,25vw,24rem);pointer-events:none;opacity:0;transition:opacity .2s}
+.case-peek.on{opacity:1}
+.case-peek img{width:100%;max-height:19rem;object-fit:contain;filter:drop-shadow(0 1.4rem 1.6rem rgba(0,0,0,.55))}
+.cert{display:flex;align-items:center;gap:2.25rem;margin-top:4rem}
+.cert button{flex:none;width:clamp(8rem,20vw,15rem);padding:.6rem;background:linear-gradient(135deg,#f3d78c,#a87421 30%,#f7e3a6 52%,#8c5c16 76%,#e2bd66);box-shadow:0 1.4rem 2.2rem -.8rem rgba(0,0,0,.5);cursor:zoom-in}
+.cert img{width:100%;height:auto;border:.35rem solid #fff}
+.cert h3{margin:.3rem 0 .5rem;font-size:clamp(1.3rem,2.4vw,2rem);line-height:1.1;letter-spacing:-.03em;font-weight:600}
+.cert div>p:last-child{color:var(--soft);font-size:.95rem}
+.file{width:min(66rem,calc(100vw - 2rem));max-width:none;max-height:calc(100dvh - 2rem);margin:auto;padding:0;overflow:visible;background:none;color:var(--ink2);perspective:1600px}
+.file::backdrop{background:rgba(5,4,5,.78);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.file-tab{width:max-content;padding:.6rem 2.6rem .55rem 1.3rem;border-radius:10px 0 0 0;background:var(--folder);clip-path:polygon(0 0,calc(100% - 1.6rem) 0,100% 100%,0 100%);font-size:.85rem;font-weight:600;border-top:2px solid var(--rim)}
+.file-body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);background:var(--folder);padding:.9rem;border-radius:0 10px 10px 10px;max-height:calc(100dvh - 5rem);overflow:auto;box-shadow:0 2.5rem 5rem rgba(0,0,0,.6)}
+.file-photo{display:grid;place-items:center;min-height:min(27rem,48vh);padding:1.6rem;background:radial-gradient(circle at 50% 40%,#3a3331,#111013)}
+.file-photo img{width:100%;max-height:min(30rem,60vh);object-fit:contain;filter:drop-shadow(0 1rem 1.4rem rgba(0,0,0,.6))}
+.file-notes{display:flex;flex-direction:column;padding:1.8rem;background:var(--paper)}
+.file-notes h3{margin:.5rem 0 .8rem;font-size:clamp(1.5rem,2.6vw,2.3rem);line-height:1.05;letter-spacing:-.04em;font-weight:700;overflow-wrap:anywhere}
+.file-notes>p:not(.case-kind){color:var(--soft);line-height:1.5}
+.file-notes>a{width:max-content;margin-top:1.4rem;color:var(--rim);text-decoration:underline;text-underline-offset:4px;font-size:.92rem}
+.file-nav{display:flex;gap:.5rem;margin-top:auto;padding-top:1.8rem}
+.file-nav button{min-width:44px;height:44px;padding:0 .9rem;border-radius:999px;border:1px solid var(--line);font-size:.9rem}
+.file-nav button:hover{border-color:var(--rim)}
+.file-nav button:last-child{margin-left:auto}
+.file.cert-view [data-step],.file.cert-view .file-notes>a{display:none}
+.file.in .file-body{animation:file-open .5s cubic-bezier(.2,.8,.2,1) both;transform-origin:50% 0}
+.file.in .file-photo img{animation:file-pic .55s .08s cubic-bezier(.2,.8,.2,1) both}
+@keyframes file-open{from{opacity:0;transform:rotateX(-24deg) translateY(18px)}to{opacity:1;transform:none}}
+@keyframes file-pic{from{opacity:0;transform:translateY(26px) rotate(-3deg)}to{opacity:1;transform:none}}
+html.calm .file.in *{animation:none}
+@media (max-width:767px){
+  .cases-head .show-tabs{width:calc(100% + 2.5rem);margin-inline:-1.25rem}
+  .case{grid-template-columns:5.2rem minmax(0,1fr) 1.2rem;gap:.15rem 1rem;padding:.95rem 0}
+  .case img{display:block;grid-row:1/4;width:5.2rem;height:4.4rem;object-fit:cover;border-radius:3px}
+  .case-no{grid-column:2;font-size:.75rem}
+  .case strong{grid-column:2;font-size:1.15rem}
+  .case-what{grid-column:2;font-size:.8rem}
+  .case-kind:not(p){display:none}
+  .case-go{grid-column:3;grid-row:1/4}
+  .case-peek{display:none}
+  .cert{gap:1.2rem}
+  .file-body{grid-template-columns:1fr}
+  .file-photo{min-height:0;padding:1rem}
+  .file-photo img{max-height:38vh}
+  .file-notes{padding:1.2rem}
+}
+
 /* ===== Tools: a round stage. Dark = spotlights in a black room, light = a stone plinth in morning sun ===== */
 .show{position:relative;padding:5rem 0;overflow:clip;--wall:#f3e9dd;--floor:#e6d8c7;--top1:#fffdf9;--top2:#e9dccd;--side1:#d9c8b4;--side2:#bda68d;--rim:#e6340f;--tok:#fffdfa;--tokline:rgba(90,50,20,.2);--ink2:#171211;
   background:linear-gradient(var(--page),var(--wall) 24%,var(--wall) 58%,var(--floor) 62%,var(--page) 96%)}
