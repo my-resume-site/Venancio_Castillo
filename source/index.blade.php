@@ -333,7 +333,7 @@
      // Planning / AI
     ['Notion',              'notion',            '#000000'],
     ['ClickUp',             'clickup',           '#7C3AED'],
-    ['ChatGPT / OpenAI',    'openai',            '#10A37F'],
+    ['ChatGPT / OpenAI',    null,                '#10A37F', 'AI'],
     ['Gamma (AI)',          null,                '#7C3AED', 'GM'],
     ['Whisper (transcription)', null,            '#10A37F', 'Wh'],
 
@@ -382,7 +382,7 @@
 
     // Remote & support / comms
     ['RingCentral',         null,                '#FF7A00', 'RC'],
-    ['Slack',               'slack',             '#4A154B'],
+    ['Slack',               null,                '#E01E5A', 'Sl'],
     ['Discord',             'discord',           '#5865F2'],
     ['Zoom',                'zoom',              '#2D8CFF'],
     ['Google Meet',         'googlemeet',        '#34A853'],
@@ -411,7 +411,7 @@
     ['Adobe Photoshop',     null,                '#31A8FF', 'Ps'],
     ['Premiere Pro',        null,                '#9999FF', 'Pr'],
     ['CapCut',              null,                '#c3ccddff', 'CC'],
-    ['Canva',               'canva',             '#00C4CC'],
+    ['Canva',               null,                '#00C4CC', 'Ca'],
     ['Prezi',               'prezi',             '#3181FF'],
 
     // Learning
