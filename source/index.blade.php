@@ -578,7 +578,7 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const stage = document.querySelector('[data-stage]'), star = stage.querySelector('.star');
-      const tabs = [...document.querySelectorAll('.show-tabs button')], all = [...stage.querySelectorAll('.tok')];
+      const tabs = [...document.querySelectorAll('#skills .show-tabs button')], all = [...stage.querySelectorAll('.tok')];
       const nameEl = document.querySelector('[data-star-name]'), posEl = document.querySelector('[data-star-pos]');
       const calm = () => document.documentElement.classList.contains('calm');
       let set = [], turn = 0, goal = 0, front = -1, raf = 0, seen = false, held = false, rest = 0, drag = null, moved = false;
@@ -594,7 +594,7 @@
           el.style.setProperty('--d', depth.toFixed(3));
           el.style.width = el.style.height = size + 'px';
         });
-        const f = ((Math.round(turn) % n) + n) % n;
+        const f = ((Math.round(goal) % n) + n) % n; // where it will stop, so tools passing by don't flash
         if (f !== front) {
           front = f;
           set.forEach((el, i) => el.classList.toggle('lit', i === f));
@@ -621,8 +621,8 @@
 
       tabs.forEach((t, i) => t.addEventListener('click', () => { show(i); t.parentNode.scrollTo({ left: t.offsetLeft - 60, behavior: 'smooth' }); }));
       document.querySelectorAll('[data-turn]').forEach(b => b.addEventListener('click', () => go(Math.round(goal) + +b.dataset.turn)));
-      all.forEach(el => el.addEventListener('click', () => {
-        if (moved) return;
+      all.forEach(el => el.addEventListener('click', e => {
+        if (moved && e.detail) return; // end of a drag; keyboard presses have detail 0
         const n = set.length; let step = (set.indexOf(el) - Math.round(goal)) % n;
         if (step > n / 2) step -= n; if (step < -n / 2) step += n;
         go(Math.round(goal) + step);
@@ -653,7 +653,7 @@
     I ship one-pagers, wire up automations, and handle ops—end to end.
   </p>
 
-  <div x-data="svcCarousel()" x-init="init()" class="relative mt-8">
+  <div x-data="svcCarousel()" class="relative mt-8">
     <!-- track -->
     <div
       x-ref="tray"
@@ -831,11 +831,12 @@
           this.tray.addEventListener('scroll', () => this._updatePage(), {passive:true});
         },
         perView(){
-          const w = this.tray?.clientWidth || window.innerWidth;
+          const w = window.innerWidth; // same breakpoints as the card widths
           if (w >= 1024) return 3;   // lg
           if (w >= 640)  return 2;   // sm+
           return 1;                   // mobile
         },
+        cards(){ return this.tray.querySelectorAll('article'); }, // skips Alpine's <template>
         onResize(){
           const pv = this.perView();
           this.pages = Math.max(1, Math.ceil(this.items.length / pv));
@@ -845,7 +846,7 @@
           const pv = this.perView();
           n = Math.max(0, Math.min(n, this.pages - 1));
           const startIdx = Math.min(n * pv, Math.max(0, this.items.length - pv));
-          const cardEl = this.tray.children[startIdx];
+          const cardEl = this.cards()[startIdx];
           if (!cardEl) return;
           const left = cardEl.offsetLeft - this.tray.offsetLeft;
           this.tray.scrollTo({ left, behavior: 'smooth' });
@@ -855,12 +856,14 @@
         _updatePage(){
           const pv = this.perView();
           // find nearest page by looking at the first visible card
+          const cards = this.cards();
           let firstIdx = 0;
-          for (let i=0;i<this.tray.children.length;i++){
-            const c = this.tray.children[i];
+          for (let i=0;i<cards.length;i++){
+            const c = cards[i];
             if (c.offsetLeft + c.offsetWidth > this.tray.scrollLeft + 4) { firstIdx = i; break; }
           }
-          this.page = Math.round(firstIdx / pv);
+          const end = this.tray.scrollLeft > 0 && this.tray.scrollLeft + this.tray.clientWidth >= this.tray.scrollWidth - 4;
+          this.page = end ? this.pages - 1 : Math.round(firstIdx / pv);
         }
       }
     }

@@ -4,7 +4,7 @@
   <div class="wide">
   <a href="#top" class="brand">Venancio<span>Castillo</span></a>
   <div class="flex items-center gap-2 md:gap-3">
-    <div class="max-[340px]:hidden"><span id="cal-button-mount"></span></div>
+    <div class="max-[340px]:hidden"><span id="cal-button-mount"><a href="{{ $page->calendarBookingUrl }}" target="_blank" rel="noopener" class="topbar-book">Book a call</a></span></div>
     <button
       type="button"
       @click="themeSpread($event, () => dark = !dark)"

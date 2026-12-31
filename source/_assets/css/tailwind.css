@@ -163,6 +163,7 @@ main h2.text-2xl{font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.08;letter-spac
 .topbar button{min-height:40px;padding:0 .4rem;font-size:13px}
 .topbar button:not(.topbar-btn){background:none!important;color:inherit!important;box-shadow:none!important;border:0!important;
   font:500 13px/1 inherit!important;font-family:inherit!important;text-decoration:underline!important;text-underline-offset:4px;cursor:pointer}
+.topbar-book{display:inline-flex;align-items:center;min-height:40px;padding:0 .4rem;font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
 
 .dock{position:fixed;z-index:51;display:flex}
 .dock a{position:relative;z-index:1;white-space:nowrap}
@@ -304,22 +305,20 @@ html.calm .file.in *{animation:none}
 html.dark .show{--wall:#090a0c;--floor:#100d0d;--top1:#2b2425;--top2:#121215;--side1:#1b1416;--side2:#070708;--rim:#ff4316;--tok:#191a1e;--tokline:rgba(255,255,255,.14);--ink2:#fff}
 .show-head{position:relative;z-index:40}
 .show-tabs{position:relative;z-index:40;display:flex;flex-wrap:wrap;gap:.25rem 1.4rem;margin-top:1.5rem;font-size:.9rem}
-.show-tabs button{padding:.45rem 0;opacity:.6;border-bottom:2px solid transparent;transition:opacity .2s,border-color .2s}
+.show-tabs button{padding:.45rem 0;opacity:.75;border-bottom:2px solid transparent;transition:opacity .2s,border-color .2s}
 .show-tabs button:hover,.show-tabs button[aria-pressed="true"]{opacity:1}
 .show-tabs button[aria-pressed="true"]{border-color:var(--rim)}
-.stage{--rx:300px;--w:calc(var(--rx)*2 + 150px);--h:calc(var(--w)*.31);position:relative;height:clamp(22rem,38vw,27.5rem);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage{--tilt:34deg;--rx:300px;--w:calc(var(--rx)*2 + 150px);--h:calc(var(--w)*.31);position:relative;height:clamp(22rem,38vw,27.5rem);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .stage:active{cursor:grabbing}
 .stage>*{position:absolute}
 .beam{top:-11rem;left:50%;pointer-events:none;transform-origin:50% 0}
-html.dark .beam{width:calc(var(--rx)*1.25);height:calc(100% + 8rem);filter:blur(14px);mix-blend-mode:screen}
-html.dark .beam::before{content:"";position:absolute;inset:0;clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);background:linear-gradient(var(--l1,rgba(255,236,214,.55)),var(--l2,rgba(255,214,180,.24)) 55%,transparent 94%)}
-html.dark .b2,html.dark .b3{--l1:rgba(255,84,34,.6);--l2:rgba(255,67,22,.24)}
-html.dark .b1{transform:translateX(-50%);animation:sway1 9s ease-in-out infinite alternate}
-html.dark .b2{margin-left:calc(var(--rx)*-1.05);transform:translateX(-50%) rotate(-24deg);animation:sway2 11s ease-in-out infinite alternate}
-html.dark .b3{margin-left:calc(var(--rx)*1.05);transform:translateX(-50%) rotate(24deg);animation:sway3 10s ease-in-out infinite alternate}
-@keyframes sway1{from{transform:translateX(-50%) rotate(-3deg)}to{transform:translateX(-50%) rotate(3deg)}}
-@keyframes sway2{from{transform:translateX(-50%) rotate(-28deg)}to{transform:translateX(-50%) rotate(-20deg)}}
-@keyframes sway3{from{transform:translateX(-50%) rotate(28deg)}to{transform:translateX(-50%) rotate(20deg)}}
+/* Three lamps above the section, all aimed at the middle of the plinth; --a is each lamp's tilt */
+html.dark .beam{--a:0deg;z-index:1;top:-18rem;width:calc(var(--rx)*.68);height:calc(100% + 17rem);filter:blur(12px);transform:translateX(-50%) rotate(var(--a));animation:sway 9s ease-in-out infinite alternate}
+html.dark .beam::before{content:"";position:absolute;inset:0;clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);background:linear-gradient(var(--l1,rgba(255,236,214,.5)),var(--l2,rgba(255,220,190,.26)) 55%,transparent 92%)}
+html.dark .b2,html.dark .b3{--l1:rgba(255,84,34,.7);--l2:rgba(255,72,26,.34)}
+html.dark .b2{--a:calc(var(--tilt)*-1);margin-left:calc(var(--rx)*-.9);animation-duration:11s}
+html.dark .b3{--a:var(--tilt);margin-left:calc(var(--rx)*.9);animation-duration:10s}
+@keyframes sway{from{transform:translateX(-50%) rotate(calc(var(--a) - 3deg))}to{transform:translateX(-50%) rotate(calc(var(--a) + 3deg))}}
 html:not(.dark) .beam{width:calc(var(--rx)*.62);height:calc(100% + 12rem);margin-left:calc(var(--rx)*-1.25);filter:blur(10px);transform:skewX(34deg);transform-origin:0 0;
   background:linear-gradient(rgba(255,255,255,.95),rgba(255,247,226,.75) 60%,transparent 96%);animation:sun 12s ease-in-out infinite alternate}
 html:not(.dark) .b2{margin-left:calc(var(--rx)*-.5)}
@@ -361,7 +360,7 @@ html.dark .star{box-shadow:0 0 4.5rem -.4rem var(--c),0 2.6rem 2rem -1rem rgba(0
 .show-all summary::-webkit-details-marker{display:none}
 .show-all summary:hover{border-color:var(--rim)}
 html.calm .beam,html.calm .star.in{animation:none}
-@media (max-width:767px){.show-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%;padding-inline:1.25rem;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}.show-tabs button{flex:none}.show-tabs button:last-child{margin-right:3rem}.stage{--w:calc(var(--rx)*2 + 64px);--h:calc(var(--w)*.36);height:21rem}.show-name{margin-top:1.2rem}.tok{border-radius:12px}.tok span{font-size:.8rem}.plinth>i{bottom:-2rem}}
+@media (max-width:767px){.show-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%;padding-inline:1.25rem;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}.show-tabs button{flex:none}.show-tabs button:last-child{margin-right:3rem}.stage{--tilt:15deg;--w:calc(var(--rx)*2 + 64px);--h:calc(var(--w)*.36);height:21rem}.show-name{margin-top:1.2rem}.tok{border-radius:12px}.tok span{font-size:.8rem}.plinth>i{bottom:-2rem}}
 
 @property --ts-r{syntax:"<length>";inherits:false;initial-value:0px}
 html.theme-spread *{transition:none!important}
