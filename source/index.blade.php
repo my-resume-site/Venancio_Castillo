@@ -333,11 +333,13 @@
 {{-- ===== /PROJECTS ===== --}}
 
 <!-- TOOLS / SKILLS (logos) -->
-<section id="skills" class="mx-auto max-w-6xl px-4 py-20">
-  <h2 class="text-2xl md:text-3xl font-semibold">Tools I use</h2>
-  <p class="mt-2 text-neutral-600 dark:text-neutral-300">
-    My stack for planning, trading, dev, ops, integration, automation and content.
-  </p>
+<section id="skills" class="show">
+  <div class="show-head wide">
+    <h2 class="text-2xl md:text-3xl font-semibold">Tools I use</h2>
+    <p class="mt-2 text-neutral-600 dark:text-neutral-300">
+      My stack for planning, trading, dev, ops, integration, automation and content.
+    </p>
+  </div>
 
   @php
     // Order roughly by day-to-day usability / frequency
@@ -439,6 +441,43 @@
     ];
   @endphp
 
+  @php
+    // Each act starts at the tool named here and runs until the next one
+    $starts = ['Notion' => 'Planning & AI', 'Zapier' => 'Automation', 'MetaTrader 4/5' => 'Trading & payments', 'Visual Studio Code' => 'Development',
+               'RingCentral' => 'Communication', 'Figma' => 'Design & content', 'Udemy' => 'Learning & operations'];
+    $acts = [];
+    foreach ($tools as $t) { if (isset($starts[$t[0]])) $act = $starts[$t[0]]; $acts[$act][] = $t; }
+  @endphp
+
+  <div class="show-tabs wide" role="group" aria-label="Tool groups">
+    @foreach (array_keys($acts) as $n => $act)
+      <button type="button" data-act="{{ $n }}" aria-pressed="{{ $n ? 'false' : 'true' }}">{{ $act }}</button>
+    @endforeach
+  </div>
+
+  <div class="stage" data-stage>
+    <div class="beam b1" aria-hidden="true"></div>
+    <div class="beam b2" aria-hidden="true"></div>
+    <div class="beam b3" aria-hidden="true"></div>
+    <div class="plinth" aria-hidden="true"><i></i><b></b><u></u></div>
+    <div class="star" aria-hidden="true"></div>
+    @foreach (array_values($acts) as $n => $list)
+      @foreach ($list as $t)
+        <button type="button" class="tok" data-act="{{ $n }}" data-name="{{ $t[0] }}" aria-label="{{ $t[0] }}" style="--c:{{ $t[2] }}" hidden>
+          @if ($t[1])<img src="https://cdn.simpleicons.org/{{ $t[1] }}/ffffff" alt="" width="30" height="30" draggable="false">@else<span>{{ $t[3] ?? '•' }}</span>@endif
+        </button>
+      @endforeach
+    @endforeach
+  </div>
+
+  <div class="show-name wide">
+    <button type="button" data-turn="-1" aria-label="Previous tool">‹</button>
+    <p><strong data-star-name></strong><span data-star-pos></span></p>
+    <button type="button" data-turn="1" aria-label="Next tool">›</button>
+  </div>
+
+  <details class="show-all wide">
+  <summary>See all {{ count($tools) }} tools</summary>
   <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
     @foreach ($tools as $t)
       @php
@@ -468,6 +507,77 @@
       </div>
     @endforeach
   </div>
+  </details>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const stage = document.querySelector('[data-stage]'), star = stage.querySelector('.star');
+      const tabs = [...document.querySelectorAll('.show-tabs button')], all = [...stage.querySelectorAll('.tok')];
+      const nameEl = document.querySelector('[data-star-name]'), posEl = document.querySelector('[data-star-pos]');
+      const calm = () => document.documentElement.classList.contains('calm');
+      let set = [], turn = 0, goal = 0, front = -1, raf = 0, seen = false, held = false, rest = 0, drag = null, moved = false;
+
+      const draw = () => {
+        const w = stage.clientWidth, n = set.length;
+        const rx = Math.min(w * .4, 430, Math.max(260, innerHeight * .47)), ry = rx * .3, size = w < 640 ? 46 : 66;
+        stage.style.setProperty('--rx', rx + 'px');
+        set.forEach((el, i) => {
+          const a = (i - turn) / n * Math.PI * 2, depth = (Math.cos(a) + 1) / 2; // 1 = front
+          el.style.transform = `translate(-50%,-100%) translate(${Math.sin(a) * rx}px,${Math.cos(a) * ry}px) scale(${.55 + depth * .6})`;
+          el.style.zIndex = Math.round(depth * 20) + (depth > .5 ? 10 : 0);
+          el.style.setProperty('--d', depth.toFixed(3));
+          el.style.width = el.style.height = size + 'px';
+        });
+        const f = ((Math.round(turn) % n) + n) % n;
+        if (f !== front) {
+          front = f;
+          set.forEach((el, i) => el.classList.toggle('lit', i === f));
+          const el = set[f];
+          star.style.setProperty('--c', el.style.getPropertyValue('--c'));
+          star.replaceChildren(el.firstElementChild.cloneNode(true));
+          star.classList.remove('in'); void star.offsetWidth; star.classList.add('in');
+          nameEl.textContent = el.dataset.name;
+          posEl.textContent = `${tabs[+el.dataset.act].textContent} · ${f + 1} of ${n}`;
+        }
+      };
+      const loop = () => {
+        turn += (goal - turn) * (calm() ? 1 : .09);
+        if (Math.abs(goal - turn) < .002) turn = goal;
+        draw();
+        raf = turn === goal ? 0 : requestAnimationFrame(loop);
+      };
+      const go = to => { goal = to; rest = Date.now(); if (!raf) raf = requestAnimationFrame(loop); };
+      const show = act => {
+        tabs.forEach((t, i) => t.setAttribute('aria-pressed', i === act));
+        all.forEach(el => { el.hidden = +el.dataset.act !== act; });
+        set = all.filter(el => !el.hidden); front = -1; goal = 0; turn = calm() ? 0 : -1.5; go(0);
+      };
+
+      tabs.forEach((t, i) => t.addEventListener('click', () => { show(i); t.parentNode.scrollTo({ left: t.offsetLeft - 60, behavior: 'smooth' }); }));
+      document.querySelectorAll('[data-turn]').forEach(b => b.addEventListener('click', () => go(Math.round(goal) + +b.dataset.turn)));
+      all.forEach(el => el.addEventListener('click', () => {
+        if (moved) return;
+        const n = set.length; let step = (set.indexOf(el) - Math.round(goal)) % n;
+        if (step > n / 2) step -= n; if (step < -n / 2) step += n;
+        go(Math.round(goal) + step);
+      }));
+      stage.addEventListener('pointerdown', e => { drag = { x: e.clientX, at: goal }; moved = false; });
+      addEventListener('pointermove', e => {
+        if (!drag) return;
+        const dx = e.clientX - drag.x;
+        if (Math.abs(dx) > 6) moved = true;
+        if (moved) go(drag.at - dx / (stage.clientWidth * .8) * set.length * .5);
+      });
+      const drop = () => { if (drag && moved) go(Math.round(goal)); drag = null; };
+      addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+      stage.addEventListener('pointerenter', e => { held = e.pointerType === 'mouse'; });
+      stage.addEventListener('pointerleave', () => { held = false; });
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .3 }).observe(stage);
+      setInterval(() => { if (seen && !held && !drag && !document.hidden && !calm() && Date.now() - rest > 2600) go(Math.round(goal) + 1); }, 400);
+      addEventListener('resize', draw);
+      show(0);
+    });
+  </script>
 </section>
 
 <!-- SERVICES — responsive card slider (Alpine + scroll-snap) -->
