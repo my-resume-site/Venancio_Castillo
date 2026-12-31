@@ -47,17 +47,20 @@
 
   <!-- Dock highlight + theme change that spreads out from the button -->
   <script>
+    // Same as Don Lotto Study: runs on every click, even with the system's Reduce Motion on (it is a soft fade the visitor asks for).
+    let spreading = null;
     function themeSpread(e, change) {
-      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!document.startViewTransition || calm) return change();
+      if (!document.startViewTransition) return change();
+      if (spreading) spreading.skipTransition();
       const r = e.currentTarget.getBoundingClientRect(), root = document.documentElement;
       const x = r.left + r.width / 2, y = r.top + r.height / 2;
       root.style.setProperty('--ts-x', x + 'px');
       root.style.setProperty('--ts-y', y + 'px');
-      root.style.setProperty('--ts-max', Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 150 + 'px');
+      root.style.setProperty('--ts-max', Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 160 + 'px');
       root.classList.add('theme-spread');
-      document.startViewTransition(() => { change(); return new Promise(ok => setTimeout(ok, 0)); })
-        .finished.finally(() => root.classList.remove('theme-spread'));
+      const v = spreading = document.startViewTransition(() => { change(); return new Promise(ok => setTimeout(ok, 0)); });
+      v.ready.catch(() => {});
+      v.finished.catch(() => {}).then(() => { if (spreading === v) { spreading = null; root.classList.remove('theme-spread'); } });
     }
     document.addEventListener('DOMContentLoaded', () => {
       const dock = document.querySelector('[data-dock]'), pill = dock.querySelector('i');
