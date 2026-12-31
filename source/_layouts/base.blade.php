@@ -34,18 +34,6 @@
 
   @include('_partials.footer')
 
-  <script>
-    // Reveal-on-scroll (adds .inview when element enters viewport)
-    document.addEventListener('DOMContentLoaded', () => {
-      const els = document.querySelectorAll('[data-reveal]');
-      els.forEach(el => el.classList.add('reveal'));
-      const io = new IntersectionObserver((entries)=>{
-        entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('inview'); });
-      }, {threshold:.1, rootMargin:'0px 0px -10% 0px'});
-      els.forEach(el => io.observe(el));
-    });
-  </script>
-
   <!-- Dock highlight + theme change that spreads out from the button -->
   <script>
     // Same as Don Lotto Study: runs on every click, even with the system's Reduce Motion on (it is a soft fade the visitor asks for).

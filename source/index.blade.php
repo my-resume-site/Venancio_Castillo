@@ -74,63 +74,50 @@
       <div class="cine-text" data-lightup>
         <small>(Intro)</small>
         <p>Clients describe me as positive, driven, and curious. My focus is to keep you clear and creative while I turn goals into outcomes—delivering the right tools and better processes so work gets done more effectively and efficiently.</p>
-        <p>As an entrepreneur and former Chief Operations Officer (four years), I understand what it takes to scale and why reliable day-to-day support matters. I’m currently applying the same systems mindset to forex, helping investors make their money work through disciplined processes.</p>
+        <p>As an entrepreneur and former Chief Operations Officer (three years), I understand what it takes to scale and why reliable day-to-day support matters. I’m currently applying the same systems mindset to forex, helping investors make their money work through disciplined processes.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ABOUT ME -->
-<section id="forex" class="mx-auto max-w-6xl px-4 py-20">
-  <div class="relative overflow-hidden rounded-2xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-neutral-900/70 p-6 md:p-10">
-    <!-- soft glow decoration -->
-    <div class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-brand-600/15 blur-3xl"></div>
-
-    <div class="grid md:grid-cols-2 items-center gap-8 md:gap-12">
-      <!-- copy -->
-      <div data-reveal>
-        <h2 class="text-2xl md:text-3xl font-semibold">About me</h2>
-
-        <!-- justified paragraphs with comfy spacing -->
-        <div class="mt-3 text-neutral-600 dark:text-neutral-300 text-justify leading-relaxed space-y-6 [hyphens:auto]">
-          <p>I'm Venancio a.k.a Ven — a skilled and experienced course creator, social media manager, and operations-focused virtual assistant/chief of staff. With 8+ years of experience, I’ve partnered with online coaches, therapists, doctors, podcasters, public speakers, real-estate investors, fitness trainers, energy brokers, photographers, Airbnb hosts, authors, and entrepreneurs across many industries.</p>
-
-          <p>My expertise spans online course creation, marketing &amp; SMM, website design &amp; deployment, digital launches, project management, podcast management, email campaigns, market research, graphic design, public relations, and a wide range of administrative tasks.</p>
-
-          <p>On the operations side, I’ve led day-to-day execution across IT, Production, HR, and Sales—owning hiring and recruitment, service development (from design through production), tool selection and implementation, data security/compliance, and building the backbone of an organization: office setup and workflows, brand assets, KPIs, SOPs, and codes of conduct.</p>
-
-          <p>On the sales side, I’ve directly overseen sales operations and worked closely with a Site Director/Center leadership to hit monthly, weekly, and daily KPIs. That includes pipeline hygiene, forecasting, lead routing, enablement (scripts, objection handling, cadences), incentive design, team coaching, and live dashboards—plus the operational follow-through that turns activity into revenue. Sales has been a core part of my career from the start, and I bring that builder’s mindset to every team I support.</p>
-
-          <p>If you’re looking for an Executive Assistant/Chief of Staff who can run administration and operations—while keeping Sales on pace with its KPIs—I’d love to connect.</p>
-        </div>
-
-        <!-- <ul class="mt-5 space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
-          <li>• <span class="font-medium">Sales &amp; communication:</span> English-first client work, training, and playbooks.</li>
-          <li>• <span class="font-medium">Ops &amp; systems:</span> CRM/ERP workflows, automations, SOPs.</li>
-          <li>• <span class="font-medium">Forex:</span> rules-based process, journaling, MT4/5 EAs.</li>
-          <li>• <span class="font-medium">Design &amp; content:</span> Canva/Adobe, decks, brand refreshes.</li>
-        </ul> -->
-
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a
-            href="assets/docs/resume.pdf"
-            download
-            class="rounded-2xl border border-black/10 dark:border-white/10 px-5 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10"
-          >Download résumé (PDF)</a>
-        </div>
+<!-- ABOUT ME: portrait stays while the four chapters pass and light up -->
+<section id="forex" class="about wide">
+  <div class="about-photo"><img src="assets/img/about-ven.webp" alt="Venancio Castillo Jr in a black dinner jacket and bow tie" width="960" height="1281" loading="lazy"></div>
+  <div class="about-text">
+    <h2 class="text-2xl md:text-3xl font-semibold">About me</h2>
+    <p class="about-lead">I'm Ven. I've taught the class, worked the sales floor and run the company. Now I put all three to work for you.</p>
+    <ol class="chapters">
+      @foreach ([
+        ['2015', 'Teacher', 'Head Instructor at Raintree English School. I taught English to groups of every level, designed the lessons, and became a Licensed Professional Teacher in 2016.'],
+        ['2017', 'Salesman', 'Marketing Specialist for Nissan Gateway, Toyota and Honda Cebu. I handled a high volume of inquiries, kept deliveries on schedule, and earned repeat and referral business.'],
+        ['2020', 'Operations chief', 'Three years as COO at Better Bound Advertising. I kept sales, production and IT on one timeline, set the quality checks, and wrote the SOPs and playbooks.'],
+        ['2023', 'Owner', 'I ran my own school and office supply store from supplier to shelf, traded forex by the rules, and automated the routine checks.'],
+        ['Now', 'Virtual assistant', 'I run calendars, inboxes and urgent requests for US-based clients across four time zones, and set up their ERP systems and Notion workspaces. I also coach forex traders, and build my own web apps with Claude Code.'],
+      ] as $c)
+        <li><span>{{ $c[0] }}</span><div><h3>{{ $c[1] }}</h3><p>{{ $c[2] }}</p></div></li>
+      @endforeach
+    </ol>
+    <div class="about-end">
+      <a href="assets/docs/resume.pdf" download="Venancio_Castillo_Resume.pdf" class="pill">Download résumé (PDF)</a>
+      <details class="creed-more">
+      <summary>Read my full story</summary>
+      <div class="about-story">
+        <p>Today I work with US-based clients as a freelance virtual assistant and operations systems consultant. I schedule appointments, sort the daily queue, solve urgent items fast and know when to escalate. I also build the systems behind the work: ERP, CRMs, SOP libraries, trackers and dashboards.</p>
+        <p>I'm Venancio a.k.a Ven — a skilled and experienced course creator, social media manager, and operations-focused virtual assistant/chief of staff. With 8+ years of experience, I’ve partnered with online coaches, therapists, doctors, podcasters, public speakers, real-estate investors, fitness trainers, energy brokers, photographers, Airbnb hosts, authors, and entrepreneurs across many industries.</p>
+        <p>My expertise spans online course creation, marketing &amp; SMM, website design &amp; deployment, digital launches, project management, podcast management, email campaigns, market research, graphic design, public relations, and a wide range of administrative tasks.</p>
+        <p>On the operations side, I’ve led day-to-day execution across IT, Production, HR, and Sales—owning hiring and recruitment, service development (from design through production), tool selection and implementation, data security/compliance, and building the backbone of an organization: office setup and workflows, brand assets, KPIs, SOPs, and codes of conduct.</p>
+        <p>On the sales side, I’ve directly overseen sales operations and worked closely with a Site Director/Center leadership to hit monthly, weekly, and daily KPIs. That includes pipeline hygiene, forecasting, lead routing, enablement (scripts, objection handling, cadences), incentive design, team coaching, and live dashboards—plus the operational follow-through that turns activity into revenue. Sales has been a core part of my career from the start, and I bring that builder’s mindset to every team I support.</p>
+        <p>If you’re looking for an Executive Assistant/Chief of Staff who can run administration and operations—while keeping Sales on pace with its KPIs—I’d love to connect.</p>
       </div>
-
-      <!-- sticky portrait (follows on scroll) -->
-      <div class="md:sticky md:top-24 self-start md:justify-self-end" data-reveal>
-        <img
-          src="assets/img/about-portrait.jpg"
-          alt="Venancio Castillo Jr"
-          width="960" height="1280"
-          class="w-full max-w-sm md:max-w-md aspect-[3/4] object-cover rounded-2xl border border-black/10 dark:border-white/10 shadow-xl ring-1 ring-black/5 dark:ring-white/10"
-        />
-      </div>
+      </details>
     </div>
   </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting || e.boundingClientRect.top < 0)), { rootMargin: '0px 0px -38% 0px' });
+      document.querySelectorAll('.chapters li').forEach(li => io.observe(li));
+    });
+  </script>
 </section>
 
 <!-- MISSION / VISION / HOW I CAN HELP -->
@@ -241,6 +228,44 @@
     ];
     $groups = array_count_values(array_column($cases, 3));
   @endphp
+
+  <div class="wide apps" data-apps>
+    <h2 class="text-2xl md:text-3xl font-semibold">Apps I built with Claude</h2>
+
+    <div class="app-screen">
+      <div class="app-view on">
+        <video playsinline preload="none" poster="assets/video/academy.webp" src="assets/video/academy.mp4" aria-label="Don Fx Academy: an 89-second tour"></video>
+        <button type="button" class="film-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Watch the tour</button>
+      </div>
+      <div class="app-view"><img src="assets/img/apps/aliv.webp" alt="AliV: a video editor with ready-made styles, a preview and a timeline" loading="lazy"></div>
+      <div class="app-view"><img src="assets/img/apps/performance.webp" alt="Don Fx Performance: balance curve, daily results and results by currency pair" loading="lazy"><small>Made-up trades</small></div>
+      <div class="app-view"><img src="assets/img/apps/lotto.webp" alt="Don Lotto Study: real lotto draws compared with 10,000 simulated fair lotteries" loading="lazy"></div>
+    </div>
+
+    <div class="app-names" role="group" aria-label="Choose an app">
+      @foreach ([
+        ['Don Fx Academy', 'A forex school that plays like a game.'],
+        ['AliV', 'Drop in clips, pick a style, get a video.'],
+        ['Don Fx Performance', 'Every MetaTrader trade, live on one screen.'],
+        ['Don Lotto Study', 'Is the lotto fair? 10,000 simulations answer.'],
+      ] as $n => $a)
+        <button type="button" aria-pressed="{{ $n ? 'false' : 'true' }}"><strong>{{ $a[0] }}</strong><span>{{ $a[1] }}</span></button>
+      @endforeach
+    </div>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const box = document.querySelector('[data-apps]'), views = box.querySelectorAll('.app-view'), names = box.querySelectorAll('.app-names button');
+        const v = box.querySelector('video'), play = box.querySelector('.film-play');
+        names.forEach((b, n) => b.addEventListener('click', () => {
+          names.forEach((x, i) => x.setAttribute('aria-pressed', i === n));
+          views.forEach((x, i) => x.classList.toggle('on', i === n));
+          if (n) v.pause();
+        }));
+        play.addEventListener('click', () => { play.hidden = true; v.controls = true; v.play(); v.focus(); });
+        v.addEventListener('ended', () => { v.controls = false; v.load(); play.hidden = false; });
+      });
+    </script>
+  </div>
 
   <div class="wide">
     <div class="cases-head">
@@ -393,6 +418,11 @@
     // Order roughly by day-to-day usability / frequency
     $tools = [
      // Planning / AI
+    ['Claude',              'claude',            '#D97757'],
+    ['Claude Code',         'claude',            '#D97757'],
+    ['Claude connectors (MCP)', 'anthropic',     '#D97757'],
+    ['HyperFrames (video from code)', null,      '#E6340F', 'HF'],
+    ['Kokoro (AI voice)',   null,                '#8B5CF6', 'Ko'],
     ['Notion',              'notion',            '#000000'],
     ['ClickUp',             'clickup',           '#7C3AED'],
     ['ChatGPT / OpenAI',    null,                '#10A37F', 'AI'],
@@ -423,6 +453,9 @@
 
     // Dev
     ['Visual Studio Code',  null,                '#007ACC', 'VS'],
+    ['Python',              'python',            '#3776AB'],
+    ['JavaScript',          'javascript',        '#B59B00'],
+    ['MQL4 / MQL5',         null,                '#10B981', 'MQL'],
     ['Laravel',             'laravel',           '#FF2D20'],
     ['Laravel Herd',        null,                '#FF2D20', 'LH'],
     ['Tailwind',            'tailwindcss',       '#06B6D4'],
@@ -491,7 +524,7 @@
 
   @php
     // Each act starts at the tool named here and runs until the next one
-    $starts = ['Notion' => 'Planning & AI', 'Zapier' => 'Automation', 'MetaTrader 4/5' => 'Trading & payments', 'Visual Studio Code' => 'Development',
+    $starts = ['Claude' => 'Planning & AI', 'Zapier' => 'Automation', 'MetaTrader 4/5' => 'Trading & payments', 'Visual Studio Code' => 'Development',
                'RingCentral' => 'Communication', 'Figma' => 'Design & content', 'Udemy' => 'Learning & operations'];
     $acts = [];
     foreach ($tools as $t) { if (isset($starts[$t[0]])) $act = $starts[$t[0]]; $acts[$act][] = $t; }
@@ -628,227 +661,63 @@
   </script>
 </section>
 
-<!-- SERVICES — responsive card slider (Alpine + scroll-snap) -->
-<section id="services" class="mx-auto max-w-6xl px-4 py-20">
+<!-- SERVICES: native <details>, one open at a time. Computers show the open one as a sheet beside the list, phones open it in place -->
+<section id="services" class="deals wide">
+  @php
+    // One entry per service: [name, short line, what I do, what you get]
+    $deals = [
+      ['Websites & one-pagers', 'Fast, responsive, SEO-ready pages with clean copy and analytics.',
+        ['Tailwind / Alpine / React builds', 'Accessibility & performance passes', 'Custom domains, DNS & HTTPS'],
+        ['1–3 page responsive site', 'Analytics + Search Console wired', 'Deployment guide & hand-off', '30-day post-launch support']],
+      ['Custom web apps with AI', 'Your idea turned into a working app, built with Claude Code and checked by a person.',
+        ['Plan the screens and the rules', 'Build and test with Claude Code', 'Connect your data and tools'],
+        ['A working app, not a mock-up', 'A plain-words user guide', 'A walkthrough for your team', 'Fixes after launch']],
+      ['Forex coaching', 'Beginner to advanced. A rules-based system: plan, execute, record, review.',
+        ['Risk management & psychology', 'Setups, journaling & reviews', 'Accountability & trade feedback'],
+        ['Weekly 60-min sessions', 'Personal trading plan (PDF)', 'Notion/Sheets journal templates', 'Progress summary every 2 weeks']],
+      ['Forex EAs & automation', 'For MetaTrader 4 and 5. Automate entries and exits, alerts, break-even, trailing stops and risk.',
+        ['Strategy inputs & logic design', 'Backtests & optimization', 'Install + VPS recommendations'],
+        ['Inputs doc & risk presets', 'Backtest/optimization report', 'Install & usage guide', '2-week support window']],
+      ['Operations & training', 'Playbooks, SOPs and team training for delivery, from a former COO.',
+        ['Sales & service workflows', 'KPI dashboards & cadences', 'Team enablement & onboarding'],
+        ['SOP pack + checklists', 'Dashboard starter (Sheets/Notion)', 'Training deck & recordings', '90-day rollout roadmap']],
+      ['Lead gen & social', 'Inbound + outbound workflows and content engines.',
+        ['Funnels, CRMs & auto-DMs', 'Campaign planning & copy', 'Reporting & QA loops'],
+        ['4-week content calendar', 'Funnel map + CRM stages', '10 DM/email scripts', 'Weekly metrics snapshot']],
+      ['Design, photo & video', 'Clean brand pieces and edits for web & social.',
+        ['PS / PR / CapCut / Canva', 'Thumbnails, reels & promos', 'Brand kits & templates'],
+        ['Mini brand kit (fonts/colors)', '10 social templates', '5 edited assets (reels/thumbs)', 'Web-ready export pack']],
+      ['Business coaching', 'For the Philippines. From permits to operations and go-to-market basics.',
+        ['Entity setup guidance', 'Vendor & budget planning', 'GTMP: offers → channels → ops'],
+        ['Setup checklist', 'Budget & vendor sheet', 'Go-to-market outline', 'Reusable doc templates']],
+      ['Executive assistant', 'Inbox, calendar, travel, research, and follow-ups.',
+        ['Email triage & scheduling', 'Notes, docs & slides', 'Client comms & follow-ups'],
+        ['Inbox rules & labels', 'Meeting notes template', 'Travel booking checklist', 'Weekly status report']],
+    ];
+  @endphp
   <h2 class="text-2xl md:text-3xl font-semibold">What I can achieve for you</h2>
-  <p class="mt-2 text-neutral-600 dark:text-neutral-300">
-    I ship one-pagers, wire up automations, and handle ops—end to end.
-  </p>
+  <p class="mt-2 text-neutral-600 dark:text-neutral-300">Pick what you need. The terms are on the table.</p>
 
-  <div x-data="svcCarousel()" class="relative mt-8">
-    <!-- track -->
-    <div
-      x-ref="tray"
-      class="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2
-             [scrollbar-color:transparent_transparent]"
-      aria-roledescription="carousel"
-    >
-      <template x-for="(s,i) in items" :key="i">
-        <article
-          class="snap-start shrink-0 w-[88%] sm:w-[48%] lg:w-[32%]
-                 rounded-2xl border border-black/10 dark:border-white/10
-                 bg-white/70 dark:bg-neutral-900/70 p-6
-                 hover:-translate-y-0.5 transition shadow-sm hover:shadow"
-          role="group"
-          :aria-label="`Slide ${i+1} of ${items.length}`"
-        >
-          <h3 class="font-semibold" x-text="s.title"></h3>
-          <p class="mt-2 text-sm text-neutral-700 dark:text-neutral-300" x-text="s.desc"></p>
-          <ul class="mt-4 space-y-2 text-sm text-neutral-700 dark:text-neutral-300 list-disc list-inside">
-            <template x-for="(pt,pi) in s.points" :key="pi">
-              <li x-text="pt"></li>
-            </template>
-          </ul>
-        </article>
-      </template>
-    </div>
-
-    <!-- controls -->
-    <button
-      @click="prev()" aria-label="Previous"
-      class="absolute left-3 top-1/2 -translate-y-1/2 rounded-full border
-             border-black/10 dark:border-white/10 bg-white/80 dark:bg-neutral-900/80
-             px-3 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10"
-    >‹</button>
-    <button
-      @click="next()" aria-label="Next"
-      class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border
-             border-black/10 dark:border-white/10 bg-white/80 dark:bg-neutral-900/80
-             px-3 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10"
-    >›</button>
-
-    <!-- dots -->
-    <div class="mt-5 flex items-center justify-center gap-2">
-      <template x-for="(_, idx) in pages" :key="idx">
-        <button
-          class="h-2.5 w-2.5 rounded-full border border-black/20 dark:border-white/20"
-          :class="page===idx ? 'bg-brand-600' : 'bg-white/70 dark:bg-neutral-800'"
-          @click="go(idx)"
-          :aria-label="`Go to slide ${idx+1}`"></button>
-      </template>
-    </div>
+  <div class="deal-list">
+    @foreach ($deals as $n => $d)
+      <details name="deal" @if (!$n) open @endif>
+        <summary>{{ $d[0] }}</summary>
+        <div class="deal">
+          <svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3c7 0 9 5 15 7s12 0 17 5 3 11 6 17 9 9 9 17-6 10-8 16-1 13-7 18-11 3-17 6-9 8-16 8-10-6-16-8-13-1-18-7-3-11-6-17-6-9-6-16 6-10 8-16 1-13 6-18 11-3 17-6 9-6 16-6z"/><circle cx="50" cy="50" r="33"/><text x="50" y="61" text-anchor="middle">VC</text></svg>
+          <h3>{{ $d[0] }}</h3>
+          <p>{{ $d[1] }}</p>
+          <div class="deal-terms">
+            <div><h4>What I do</h4><ul>@foreach ($d[2] as $x)<li>{{ $x }}</li>@endforeach</ul></div>
+            <div><h4>What you get</h4><ul>@foreach ($d[3] as $x)<li>{{ $x }}</li>@endforeach</ul></div>
+          </div>
+          <a href="#contact" class="pill">Let's make a deal</a>
+        </div>
+      </details>
+    @endforeach
   </div>
-
-  <!-- Inline JSON you can edit anytime -->
-  <script id="services-data" type="application/json">
-  [
-  {
-    "title": "Websites & One-Pagers",
-    "desc": "Fast, responsive, SEO-ready pages with clean copy and analytics.",
-    "points": [
-      "Services included — Tailwind / Alpine / React builds",
-      "Services included — Accessibility & performance passes",
-      "Services included — Custom domains, DNS & HTTPS",
-      "Deliverables — 1–3 page responsive site",
-      "Deliverables — Analytics + Search Console wired",
-      "Deliverables — Deployment guide & hand-off",
-      "Deliverables — 30-day post-launch support"
-    ]
-  },
-  {
-    "title": "Forex Coaching (Beg → Adv)",
-    "desc": "Rules-based system: plan → execute → record → review.",
-    "points": [
-      "Services included — Risk management & psychology",
-      "Services included — Setups, journaling & reviews",
-      "Services included — Accountability & trade feedback",
-      "Deliverables — Weekly 60-min sessions",
-      "Deliverables — Personal trading plan (PDF)",
-      "Deliverables — Notion/Sheets journal templates",
-      "Deliverables — Progress summary every 2 weeks"
-    ]
-  },
-  {
-    "title": "Forex EA / Automation (MT4/5)",
-    "desc": "Automate entries/exits, alerts, BE/TSL and risk.",
-    "points": [
-      "Services included — Strategy inputs & logic design",
-      "Services included — Backtests & optimization",
-      "Services included — Install + VPS recommendations",
-      "Deliverables — Inputs doc & risk presets",
-      "Deliverables — Backtest/optimization report",
-      "Deliverables — Install & usage guide",
-      "Deliverables — 2-week support window"
-    ]
-  },
-  {
-    "title": "Ops & Training (COO)",
-    "desc": "Playbooks, SOPs, and team training for delivery.",
-    "points": [
-      "Services included — Sales & service workflows",
-      "Services included — KPI dashboards & cadences",
-      "Services included — Team enablement & onboarding",
-      "Deliverables — SOP pack + checklists",
-      "Deliverables — Dashboard starter (Sheets/Notion)",
-      "Deliverables — Training deck & recordings",
-      "Deliverables — 90-day rollout roadmap"
-    ]
-  },
-  {
-    "title": "Lead Gen / Social",
-    "desc": "Inbound + outbound workflows and content engines.",
-    "points": [
-      "Services included — Funnels, CRMs & auto-DMs",
-      "Services included — Campaign planning & copy",
-      "Services included — Reporting & QA loops",
-      "Deliverables — 4-week content calendar",
-      "Deliverables — Funnel map + CRM stages",
-      "Deliverables — 10 DM/email scripts",
-      "Deliverables — Weekly metrics snapshot"
-    ]
-  },
-  {
-    "title": "Design / Photo / Video",
-    "desc": "Clean brand pieces and edits for web & social.",
-    "points": [
-      "Services included — PS / PR / CapCut / Canva",
-      "Services included — Thumbnails, reels & promos",
-      "Services included — Brand kits & templates",
-      "Deliverables — Mini brand kit (fonts/colors)",
-      "Deliverables — 10 social templates",
-      "Deliverables — 5 edited assets (reels/thumbs)",
-      "Deliverables — Web-ready export pack"
-    ]
-  },
-  {
-    "title": "Business Coaching (PH)",
-    "desc": "From permits to ops and go-to-market basics.",
-    "points": [
-      "Services included — Entity setup guidance",
-      "Services included — Vendor & budget planning",
-      "Services included — GTMP: offers → channels → ops",
-      "Deliverables — Setup checklist",
-      "Deliverables — Budget & vendor sheet",
-      "Deliverables — Go-to-market outline",
-      "Deliverables — Reusable doc templates"
-    ]
-  },
-  {
-    "title": "Executive Assistant",
-    "desc": "Inbox, calendar, travel, research, and follow-ups.",
-    "points": [
-      "Services included — Email triage & scheduling",
-      "Services included — Notes, docs & slides",
-      "Services included — Client comms & follow-ups",
-      "Deliverables — Inbox rules & labels",
-      "Deliverables — Meeting notes template",
-      "Deliverables — Travel booking checklist",
-      "Deliverables — Weekly status report"
-    ]
-  }
-  ]
-  </script>
-
-  <!-- Alpine logic -->
   <script>
-    function svcCarousel(){
-      return {
-        items: [], page: 0, pages: 1, tray: null,
-        init(){
-          try { this.items = JSON.parse(document.getElementById('services-data').textContent) || []; }
-          catch(e){ this.items = []; }
-          this.tray = this.$refs.tray;
-          this.onResize();
-          window.addEventListener('resize', () => this.onResize());
-          this.tray.addEventListener('scroll', () => this._updatePage(), {passive:true});
-        },
-        perView(){
-          const w = window.innerWidth; // same breakpoints as the card widths
-          if (w >= 1024) return 3;   // lg
-          if (w >= 640)  return 2;   // sm+
-          return 1;                   // mobile
-        },
-        cards(){ return this.tray.querySelectorAll('article'); }, // skips Alpine's <template>
-        onResize(){
-          const pv = this.perView();
-          this.pages = Math.max(1, Math.ceil(this.items.length / pv));
-          this._updatePage();
-        },
-        go(n){
-          const pv = this.perView();
-          n = Math.max(0, Math.min(n, this.pages - 1));
-          const startIdx = Math.min(n * pv, Math.max(0, this.items.length - pv));
-          const cardEl = this.cards()[startIdx];
-          if (!cardEl) return;
-          const left = cardEl.offsetLeft - this.tray.offsetLeft;
-          this.tray.scrollTo({ left, behavior: 'smooth' });
-        },
-        next(){ this.go(this.page + 1); },
-        prev(){ this.go(this.page - 1); },
-        _updatePage(){
-          const pv = this.perView();
-          // find nearest page by looking at the first visible card
-          const cards = this.cards();
-          let firstIdx = 0;
-          for (let i=0;i<cards.length;i++){
-            const c = cards[i];
-            if (c.offsetLeft + c.offsetWidth > this.tray.scrollLeft + 4) { firstIdx = i; break; }
-          }
-          const end = this.tray.scrollLeft > 0 && this.tray.scrollLeft + this.tray.clientWidth >= this.tray.scrollWidth - 4;
-          this.page = end ? this.pages - 1 : Math.round(firstIdx / pv);
-        }
-      }
-    }
+    // On computers the sheet beside the list is never empty: clicking the open service keeps it open
+    document.querySelectorAll('.deal-list summary').forEach(s => s.addEventListener('click', e => { if (s.parentNode.open && matchMedia('(min-width:900px)').matches) e.preventDefault(); }));
   </script>
 </section>
 
