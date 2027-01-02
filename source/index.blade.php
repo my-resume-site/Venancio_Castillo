@@ -233,9 +233,9 @@
     <h2 class="text-2xl md:text-3xl font-semibold">Apps I built with Claude</h2>
 
     <div class="app-screen">
-      <div class="app-view on">
-        <video playsinline preload="none" poster="assets/video/academy.webp" src="assets/video/academy.mp4" aria-label="Don Fx Academy: an 89-second tour"></video>
-        <button type="button" class="film-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Watch the tour</button>
+      <div class="app-view app-film on">
+        <video playsinline preload="none" poster="assets/video/academy.webp" src="assets/video/academy.mp4" aria-label="Don Fx Academy: a tour of a minute and 40 seconds"></video>
+        <button type="button" class="film-play" aria-label="Watch the tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button>
       </div>
       <div class="app-view"><img src="assets/img/apps/aliv.webp" alt="AliV: a video editor with ready-made styles, a preview and a timeline" loading="lazy"></div>
       <div class="app-view"><img src="assets/img/apps/performance.webp" alt="Don Fx Performance: balance curve, daily results and results by currency pair" loading="lazy"><small>Made-up trades</small></div>
@@ -244,12 +244,12 @@
 
     <div class="app-names" role="group" aria-label="Choose an app">
       @foreach ([
-        ['Don Fx Academy', 'A forex school that plays like a game.'],
-        ['AliV', 'Drop in clips, pick a style, get a video.'],
-        ['Don Fx Performance', 'Every MetaTrader trade, live on one screen.'],
-        ['Don Lotto Study', 'Is the lotto fair? 10,000 simulations answer.'],
+        ['Don Fx Academy', 'academy', 'A forex school that plays like a game.'],
+        ['AliV', 'aliv', 'Drop in clips, pick a style, get a video.'],
+        ['Don Fx Performance', 'performance', 'Every MetaTrader trade, live on one screen.'],
+        ['Don Lotto Study', 'lotto', 'Is the lotto fair? 10,000 simulations answer.'],
       ] as $n => $a)
-        <button type="button" aria-pressed="{{ $n ? 'false' : 'true' }}"><strong>{{ $a[0] }}</strong><span>{{ $a[1] }}</span></button>
+        <button type="button" aria-pressed="{{ $n ? 'false' : 'true' }}"><img src="assets/img/apps/logos/{{ $a[1] }}.svg" alt="" width="48" height="48"><strong>{{ $a[0] }}</strong><span>{{ $a[2] }}</span></button>
       @endforeach
     </div>
     <script>
